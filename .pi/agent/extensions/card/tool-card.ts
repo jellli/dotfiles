@@ -43,6 +43,7 @@ import type {
   ExtensionAPI,
   ToolDefinition,
 } from "@earendil-works/pi-coding-agent";
+import { drawBox } from "./box.js";
 import { spinnerChar, syncSpinner, type SpinnerState } from "./spinner.js";
 import { stripBackground } from "./strip-background.js";
 import {
@@ -766,6 +767,32 @@ function drawOwnCard(
   // Nothing drawn: the Frame's own summary / error preview / expansion stands.
   if (!rows || rows.length === 0) return undefined;
   return rows.map((line) => stripBackground(line));
+}
+
+/**
+ * The default body for a tool whose own renderer survives, boxed: the tool's
+ * rows are the result box's content (结果盒), and the frame colour is the row
+ * state. Compose where the card is attached - the bare passthrough (`ownBody`)
+ * stays the default, so only a card that opts in changes its look.
+ */
+export function boxedOwnBody(
+  tool: ToolDefinition<any, any, any>,
+): (input: CardBodyInput) => string[] | undefined {
+  const inner = ownBody(tool);
+  return (input) => {
+    const rows = inner(input as FrameBodyInput);
+    if (!rows || rows.length === 0) return rows;
+    return drawBox({
+      width: input.width,
+      theme: input.theme,
+      rows,
+      border: input.options.isError
+        ? "error"
+        : input.options.isPartial
+          ? "accent"
+          : "dim",
+    });
+  };
 }
 
 // ---------------------------------------------------------------------------

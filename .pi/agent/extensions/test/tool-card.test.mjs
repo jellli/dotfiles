@@ -588,6 +588,42 @@ assert.deepEqual(
   "the tool's own rows draw in the result column under the Frame's connector",
 );
 
+// A card that opts into the result box (fabric_exec) frames its own rows; the
+// box glues to the connector and takes the row state as its frame colour.
+const boxedTool = drawingTool("fabric_exec", () =>
+  ownCard(["ok: true", "lines: 2"]),
+);
+const fabBox = mod.toolCard(pi, boxedTool, {
+  body: mod.boxedOwnBody(boxedTool),
+});
+const fabBoxRow = hostRow("fbx-1", { display: { name: "run probe" } });
+assert.deepEqual(
+  frame(fabBox, fabBoxRow, 80),
+  [
+    " FABRIC_EXEC  [run probe]",
+    ` └─┌${"─".repeat(75)}┐`,
+    `   │ok: true${" ".repeat(67)}│`,
+    `   │lines: 2${" ".repeat(67)}│`,
+    `   └${"─".repeat(75)}┘`,
+  ],
+  "the opted-in card frames its own rows in the result box",
+);
+// No own rows: the Frame's fallback stands instead of an empty box.
+const emptyTool = drawingTool("fabric_exec_empty", () => ownCard([]));
+const fabEmpty = mod.toolCard(pi, emptyTool, {
+  body: mod.boxedOwnBody(emptyTool),
+});
+const fabEmptyRow = hostRow("fbx-2", {});
+// The host renders the running row before the result arrives; the entry exists
+// by the time the result lands.
+frame(fabEmpty, fabEmptyRow);
+fabEmptyRow.result(fabEmpty, text("one\n2 lines"));
+assert.deepEqual(
+  frame(fabEmpty, fabEmptyRow),
+  [" FABRIC_EXEC_EMPTY", " └─ 2 lines"],
+  "an own renderer that draws nothing leaves the Frame's summary",
+);
+
 // The badge is the tool's identity; the objective it declares is the detail.
 const declaredRow = hostRow("mcp-declared-1", {
   display: {

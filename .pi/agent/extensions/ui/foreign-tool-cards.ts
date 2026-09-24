@@ -29,7 +29,7 @@ import type {
   ToolDefinition,
 } from "@earendil-works/pi-coding-agent";
 import { cardLifecycle, type Lifecycle } from "../card/lifecycle.js";
-import { installCardHooks, toolCard } from "../card/tool-card.js";
+import { boxedOwnBody, installCardHooks, toolCard } from "../card/tool-card.js";
 
 /** The registered-tool shape the host hands out; only two fields are needed. */
 type RegisteredToolLike = {
@@ -447,7 +447,13 @@ export async function registerForeignToolCards(
 
   installForeignToolCards({
     constructors,
-    card: (definition) => toolCard(pi, definition),
+    card: (definition) =>
+      // fabric_exec ships a renderer; its rows pass through `ownBody` bare.
+      // Box them: the result box is the one result frame the card language
+      // has (CONTEXT.md 结果盒), and fabric's output is a block, not a line.
+      definition.name === "fabric_exec"
+        ? toolCard(pi, definition, { body: boxedOwnBody(definition) })
+        : toolCard(pi, definition),
     isExcepted: exceptionMatcher(readExceptionList()),
     ownRoot: ownExtensionsRoot(),
   });
