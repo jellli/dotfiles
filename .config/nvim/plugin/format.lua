@@ -13,6 +13,7 @@ later(function()
 			lsp_format = "fallback",
 		},
 		formatters_by_ft = {
+			c = { name = "clangd", timeout_ms = 500, lsp_format = "prefer" },
 			lua = { "stylua" },
 			typescript = { "prettier" },
 			typescriptreact = { "prettier" },
@@ -24,4 +25,6 @@ later(function()
 			less = { "prettier" },
 		},
 	})
+
+	Jili.keymap("n", "<leader>fm", require("conform").format)
 end)
