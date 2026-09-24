@@ -14,8 +14,9 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import { type Component, visibleWidth } from "@earendil-works/pi-tui";
 import { cardLifecycle } from "../card/lifecycle.js";
+import { drawBox } from "../card/box.js";
 import { fitLine } from "../card/text.js";
-import { toolCard, type CardSpec } from "../card/tool-card.js";
+import { stringArg, toolCard, type CardSpec } from "../card/tool-card.js";
 
 type ToolArgs = Record<string, unknown>;
 type RenderResultTheme = Parameters<
@@ -162,11 +163,6 @@ const LANGUAGE_BY_EXTENSION: Record<string, Language> = {
   ".zsh": "bash",
   ".py": "python",
 };
-
-function stringArg(args: ToolArgs, key: string, fallback = ""): string {
-  const value = args[key];
-  return typeof value === "string" ? value : fallback;
-}
 
 /** Line count without splitting the text into an array. */
 function lineCount(text: string): number {
@@ -642,68 +638,6 @@ function renderSplitLayout(
   return output;
 }
 
-function padToWidth(line: string, width: number): string {
-  const fitted = fitLine(line, width, "", 0);
-  return fitted + " ".repeat(Math.max(0, width - visibleWidth(fitted)));
-}
-
-function viewerTop(
-  stats: string | undefined,
-  width: number,
-  theme: RenderResultTheme,
-): string {
-  const corner = theme.fg("dim", "┌");
-  const dash = theme.fg("dim", "─");
-  if (!stats || width < 10) {
-    return fitLine(
-      `${corner}${dash.repeat(Math.max(1, width - 2))}${theme.fg("dim", "┐")}`,
-      width,
-      "",
-      0,
-    );
-  }
-  const head = `${corner}${dash} ${stats} `;
-  const fill = Math.max(1, width - visibleWidth(head) - 1);
-  return fitLine(
-    `${head}${dash.repeat(fill)}${theme.fg("dim", "┐")}`,
-    width,
-    "",
-    0,
-  );
-}
-
-function viewerFooter(
-  totalLines: number,
-  width: number,
-  theme: RenderResultTheme,
-): string {
-  const label = `└─ ${totalLines} lines `;
-  if (width < 4) return fitLine(theme.fg("dim", label), width, "", 0);
-  const fill = Math.max(0, width - visibleWidth(label) - 1);
-  return fitLine(theme.fg("dim", `${label}${"─".repeat(fill)}┘`), width, "", 0);
-}
-
-function boxed(
-  lines: string[],
-  width: number,
-  totalLines: number,
-  theme: RenderResultTheme,
-  stats?: string,
-): string[] {
-  if (width < 4)
-    return [
-      ...lines.map((line) => fitLine(line, width, "", 0)),
-      viewerFooter(totalLines, width, theme),
-    ];
-  const innerWidth = width - 2;
-  const side = theme.fg("dim", "│");
-  return [
-    viewerTop(stats, width, theme),
-    ...lines.map((line) => `${side}${padToWidth(line, innerWidth)}${side}`),
-    viewerFooter(totalLines, width, theme),
-  ];
-}
-
 /**
  * What one box is built from.
  *
@@ -777,13 +711,14 @@ class MutationDiffViewer implements Component {
     const boxWidth = Math.max(1, width);
     this.ensureSource();
     const innerWidth = Math.max(1, boxWidth - 2);
-    return boxed(
-      this.layout(innerWidth),
-      boxWidth,
-      this.state.totalLines ?? 0,
-      this.theme,
-      this.state.stats,
-    );
+    return drawBox({
+      width: boxWidth,
+      theme: this.theme,
+      rows: this.layout(innerWidth),
+      border: "dim",
+      edge: `${this.state.totalLines ?? 0} lines`,
+      top: this.state.stats,
+    });
   }
 
   /** Parse the source into rows, once: the rows are the viewer's from here on. */

@@ -18,10 +18,13 @@ import type {
   ExtensionContext,
   ExtensionAPI,
 } from "@earendil-works/pi-coding-agent";
-import { padLine, shorten } from "../card/text.js";
+import { drawBox } from "../card/box.js";
+import { shorten } from "../card/text.js";
 import { spinnerChar } from "../card/spinner.js";
 import {
   elapsedText,
+  numberArg,
+  stringArg,
   toolCard,
   type CardBodyInput,
   type CardInput,
@@ -86,24 +89,6 @@ function uninitializedText(
   return `This question is best answered from a CodeGraph index, but ${root ?? "this project"} is not indexed.\n${action}`;
 }
 
-function stringArg(
-  args: Record<string, unknown>,
-  key: string,
-  fallback = "",
-): string {
-  const value = args[key];
-  return typeof value === "string" ? value : fallback;
-}
-
-function numberArg(
-  args: Record<string, unknown>,
-  key: string,
-  fallback: number,
-): number {
-  const value = args[key];
-  return typeof value === "number" ? value : fallback;
-}
-
 /** One-line summaries keep CodeGraph calls consistent with the compact tool cards. */
 function toolLine(
   name: string,
@@ -120,7 +105,7 @@ function toolLine(
     case "codegraph_impact":
       return theme.fg(
         "toolOutput",
-        `${shorten(stringArg(args, "symbol", "<missing symbol>"), 44)} depth ${numberArg(args, "maxDepth", 3)}`,
+        `${shorten(stringArg(args, "symbol", "<missing symbol>"), 44)} depth ${numberArg(args, "maxDepth") ?? 3}`,
       );
     case "codegraph_status":
       return theme.fg("toolOutput", shorten(stringArg(args, "path", ".")));
@@ -176,21 +161,13 @@ function codegraphEdgeText(input: CardBodyInput): string {
 function codegraphBox(input: CardBodyInput): string[] | undefined {
   if (input.options.isError) return undefined;
 
-  const { theme, width } = input;
-  const border: "accent" | "dim" = input.options.isPartial ? "accent" : "dim";
-  const painted = (line: string) => theme.fg(border, line);
-  const innerWidth = Math.max(1, width - 2);
-  const rows = codegraphBoxRows(input).map((row) =>
-    painted(`│${padLine(row, innerWidth)}│`),
-  );
-
-  const left = `└─ ${codegraphEdgeText(input)} `;
-  const pad = "─".repeat(Math.max(0, innerWidth + 2 - left.length - 1));
-  return [
-    painted(`┌${"─".repeat(innerWidth)}┐`),
-    ...rows,
-    painted(`${left}${pad}┘`),
-  ];
+  return drawBox({
+    width: input.width,
+    theme: input.theme,
+    rows: codegraphBoxRows(input),
+    border: input.options.isPartial ? "accent" : "dim",
+    edge: codegraphEdgeText(input),
+  });
 }
 
 /** codegraph's card: `toolLine` in the header, the box in the body slot. */

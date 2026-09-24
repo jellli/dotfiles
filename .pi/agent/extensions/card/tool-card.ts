@@ -282,6 +282,18 @@ export function firstShortArgument(input: CardInput): string {
   return "";
 }
 
+/** The string argument at `key`; `fallback` when it is missing or not a string. */
+export function stringArg(args: AnyArgs, key: string, fallback = ""): string {
+  const value = args[key];
+  return typeof value === "string" ? value : fallback;
+}
+
+/** The number argument at `key`, or `undefined` when it is missing or not one. */
+export function numberArg(args: AnyArgs, key: string): number | undefined {
+  const value = args[key];
+  return typeof value === "number" ? value : undefined;
+}
+
 /**
  * Collapsed result line when the tool derives nothing else: a single-line
  * output shows itself, a longer one shows how many lines it produced.

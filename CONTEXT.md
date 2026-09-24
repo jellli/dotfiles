@@ -22,6 +22,14 @@ _Avoid_: blast radius（那是 `codegraph_impact` 的职责，勿混用）
 **影响半径（impact radius）**:
 改动某符号会波及的全部下游（`codegraph_impact` 工具；引擎原语 getImpactRadius）。
 
+**卡片语言（tool-card language）**:
+工具行的统一展示语言：badge + header + `└─ ` result line + 汇总/聚合/spinner。一张工具卡只是一个 spec；badge、汇总、展开、聚合由 Frame 派生。
+_Avoid_: 手抄卡片、每工具一套 renderer 样式
+
+**结果盒（result box）**:
+卡片结果区承载输出的盒（`┌─┐ │ │ └─ label ──┘`，底边携带状态标签，顶边可带 stats）。调用方只交内容行、标签文本和边框色；盒几何由卡片语言统一绘制，工具不自绘盒子。
+_Avoid_: 各工具自绘盒子、bash 盒/codegraph 盒/diff 盒之类的按工具命名
+
 **Todo 阶段状态**:
 由多个阶段及其任务组成的工作状态。每个任务处于一种明确状态，并且同一时刻最多有一个任务处于进行中。
 _Avoid_: Todo 列表、任务清单

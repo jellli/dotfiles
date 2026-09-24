@@ -9,12 +9,15 @@ import {
   type ExtensionAPI,
   type ToolDefinition,
 } from "@earendil-works/pi-coding-agent";
-import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
+import { truncateToWidth } from "@earendil-works/pi-tui";
+import { drawBox } from "../card/box.js";
 import { cardLifecycle, type Lifecycle } from "../card/lifecycle.js";
 import { spinnerChar } from "../card/spinner.js";
 import { fitPath, padLine, shorten } from "../card/text.js";
 import {
   elapsedText,
+  numberArg,
+  stringArg,
   toolCard,
   withRunTime,
   type CardBodyInput,
@@ -148,16 +151,6 @@ async function installBundleCompactionRenderer(): Promise<void> {
 
 // Compact collapsed summaries while leaving Pi's expanded summary untouched.
 installCompactCompactionRenderer(CompactionSummaryMessageComponent);
-
-function stringArg(args: ToolArgs, key: string, fallback = ""): string {
-  const value = args[key];
-  return typeof value === "string" ? value : fallback;
-}
-
-function numberArg(args: ToolArgs, key: string): number | undefined {
-  const value = args[key];
-  return typeof value === "number" ? value : undefined;
-}
 
 // ---------------------------------------------------------------------------
 // bash: the async Shiki header highlight, primed by the body
@@ -328,14 +321,9 @@ export const bashSpec: CardSpec<BashState> = {
   body: (input) => {
     primeBashHighlight(input);
 
-    const { options, state, theme, width } = input;
+    const { options, state, theme } = input;
     const output = input.output;
     const isError = options.isError;
-    const border: "accent" | "dim" | "error" = isError
-      ? "error"
-      : options.isPartial
-        ? "accent"
-        : "dim";
     const label = options.isPartial
       ? bashRunningText(state)
       : bashStatsText(output, isError, state);
@@ -350,23 +338,13 @@ export const bashSpec: CardSpec<BashState> = {
 
     // The box fills the column the Frame handed over, so its border lands flush
     // with the card (`└─┌─…`): the Frame owns the connector and the indent.
-    const innerWidth = Math.max(1, width - 2);
-    const painted = (line: string) => theme.fg(border, line);
-    // The right border stays dim while the left takes the state color.
-    const dim = (theme as any).getFgAnsi?.("dim") ?? "\x1b[38;2;102;92;84m";
-    const rows = bashOutputRows(output, isError, options.expanded, theme).map(
-      (line) => painted(`│${padLine(line, innerWidth)}${dim}│`),
-    );
-    const left = label ? `└─ ${label} ` : "└";
-    const pad = "─".repeat(
-      Math.max(0, innerWidth + 2 - visibleWidth(left) - 1),
-    );
-
-    return [
-      painted(`┌${"─".repeat(innerWidth)}┐`),
-      ...rows,
-      painted(`${left}${pad}┘`),
-    ];
+    return drawBox({
+      width: input.width,
+      theme,
+      rows: bashOutputRows(output, isError, options.expanded, theme),
+      border: isError ? "error" : options.isPartial ? "accent" : "dim",
+      edge: label,
+    });
   },
 };
 

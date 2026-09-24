@@ -82,6 +82,7 @@ const extensions = [
 
 /** The shared card module: one output per source file, no manifest. */
 const cardModules = [
+  "box",
   "lifecycle",
   "line-memo",
   "spinner",
