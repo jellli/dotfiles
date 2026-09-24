@@ -1,25 +1,27 @@
 {
-	"configVersion": 4,
-	"executor": {
-		"kernel": "python",
-		"pythonRuntime": "monty",
-		"resultFormat": "auto"
-	},
-	"agents": {
-		"model": "ollama-cloud/deepseek-v4.1-flash",
-		"enabled": false
-	},
-	"ui": {
-		"enabled": true,
-		"toolDisplay": "compact",
-		"widget": "auto"
-	},
-	"compaction": {
-		"engine": "pi"
-	},
-	"codePreview": {
-		"diffIntensity": "subtle",
-		"toolCallBackground": "border"
-	},
-	"fullCodeMode": false
+  "configVersion": 4,
+  "fullCodeMode": true,
+  "executor": {
+    "pythonRuntime": "monty",
+    "kernel": "python"
+  },
+  "agents": {
+    "runner": "pi"
+  },
+  "ui": {
+    "widget": "hidden",
+    "toolDisplay": "compact",
+    "showAgentToolPreview": false,
+    "maxRows": 10
+  },
+  "codePreview": {
+    "diffIntensity": "medium",
+    "pathIcons": "nerd",
+    "readCollapsedLines": 5,
+    "writeCollapsedLines": 5,
+    "editCollapsedLines": 40,
+    "grepCollapsedLines": 5,
+    "pathListCollapsedLines": 10,
+    "shikiTheme": "github-dark"
+  }
 }
