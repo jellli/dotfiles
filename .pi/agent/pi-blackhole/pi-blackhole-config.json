@@ -9,10 +9,8 @@
   "midRunCompaction": "off",
   "observeAfterTokens": 15000,
   "reflectAfterTokens": 25000,
-  "compactAfterTokens": 81000,
   "observationsPoolMaxTokens": 20000,
   "fullFoldAlways": true,
-  "observationsPoolTargetTokens": 10000,
   "reflectorInputMaxTokens": 80000,
   "dropperInputMaxTokens": 80000,
   "dropperPressureThreshold": 0.7,
@@ -53,6 +51,7 @@
   "_notes": [
     "All three memory workers + shared model: ollama-cloud/deepseek-v4.1-flash, thinking low (free tier, 1M ctx).",
     "No per-stage fallback lists: a duplicate of the primary model adds nothing (cooldown is keyed by provider/model).",
-    "sessionFallback true: session model is the last resort."
+    "sessionFallback true: session model is the last resort.",
+    "No compactAfterTokens pin: the 81000 it held was legacy scaffold residue (silently dropped by the loader), so the built-in 'default' preset curve governs — floor(window x 0.40) = 419,430 tokens on the 1M session model. To pin a fixed threshold, set compactAfterTokens to any value OTHER than 81000."
   ]
 }

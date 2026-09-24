@@ -502,7 +502,7 @@
     {
       "version": 1,
       "ref": "agents.run",
-      "baseSchemaDigest": "83f1ed4e7a190df99c11838b380a6f38da55a987e25be1d41dc376ee453dde64",
+      "baseSchemaDigest": "8dfe6289c1fc8f24300426fc181c5b0ce65d6ac6986d47e5f86d6c5235e1a855",
       "rules": [
         {
           "kind": "key-form",
@@ -583,6 +583,14 @@
         {
           "kind": "optional-null",
           "key": "schema"
+        },
+        {
+          "kind": "key-form",
+          "key": "systemPrompt"
+        },
+        {
+          "kind": "optional-null",
+          "key": "systemPrompt"
         },
         {
           "kind": "key-form",
@@ -853,7 +861,7 @@
     {
       "version": 1,
       "ref": "agents.spawn",
-      "baseSchemaDigest": "9b1afb36b69ebc5a391b639a4dd18b790a7bb3808d013d9e8776907da4f056fb",
+      "baseSchemaDigest": "ba0273e94294ff2d38516c57d79d8fcec990204190db1074db435e6e1d071e3d",
       "rules": [
         {
           "kind": "key-form",
@@ -946,6 +954,14 @@
         {
           "kind": "optional-null",
           "key": "schema"
+        },
+        {
+          "kind": "key-form",
+          "key": "systemPrompt"
+        },
+        {
+          "kind": "optional-null",
+          "key": "systemPrompt"
         },
         {
           "kind": "key-form",
@@ -1228,6 +1244,107 @@
         {
           "kind": "optional-null",
           "key": "requestedBy"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "ref": "components.apply",
+      "baseSchemaDigest": "fc1e427bb1a40f3526e0ee43ac7eb207e836cbea5a1896a1f24291788946c410",
+      "rules": [
+        {
+          "kind": "key-form",
+          "key": "entries"
+        },
+        {
+          "kind": "optional-null",
+          "key": "entries"
+        },
+        {
+          "kind": "key-form",
+          "key": "expectedRevision"
+        },
+        {
+          "kind": "key-form",
+          "key": "remove"
+        },
+        {
+          "kind": "optional-null",
+          "key": "remove"
+        },
+        {
+          "kind": "key-form",
+          "key": "reset"
+        },
+        {
+          "kind": "optional-null",
+          "key": "reset"
+        },
+        {
+          "kind": "key-form",
+          "key": "scope"
+        },
+        {
+          "kind": "optional-null",
+          "key": "scope"
+        },
+        {
+          "kind": "enum-form",
+          "key": "scope"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "ref": "components.describe",
+      "baseSchemaDigest": "ddb13b3021025038dbea4c494f3862b9e1919961644d3ced437b0e878265b83d",
+      "rules": [
+        {
+          "kind": "key-form",
+          "key": "component"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "ref": "components.plan",
+      "baseSchemaDigest": "cad6d2f2b228e17931e582fa5f9e41638b31c5c7c88cb1420773fcf946d6d8d4",
+      "rules": [
+        {
+          "kind": "key-form",
+          "key": "entries"
+        },
+        {
+          "kind": "optional-null",
+          "key": "entries"
+        },
+        {
+          "kind": "key-form",
+          "key": "remove"
+        },
+        {
+          "kind": "optional-null",
+          "key": "remove"
+        },
+        {
+          "kind": "key-form",
+          "key": "reset"
+        },
+        {
+          "kind": "optional-null",
+          "key": "reset"
+        },
+        {
+          "kind": "key-form",
+          "key": "scope"
+        },
+        {
+          "kind": "optional-null",
+          "key": "scope"
+        },
+        {
+          "kind": "enum-form",
+          "key": "scope"
         }
       ]
     },
@@ -2232,6 +2349,29 @@
     },
     {
       "version": 1,
+      "ref": "prewalk.plan",
+      "baseSchemaDigest": "da11d9f476ef903dcee9d9ba1a39b96e604e0881a8b5575869114a26041be891",
+      "rules": [
+        {
+          "kind": "key-form",
+          "key": "outcome"
+        },
+        {
+          "kind": "key-form",
+          "key": "risks"
+        },
+        {
+          "kind": "key-form",
+          "key": "steps"
+        },
+        {
+          "kind": "key-form",
+          "key": "verification"
+        }
+      ]
+    },
+    {
+      "version": 1,
       "ref": "schema.abort",
       "baseSchemaDigest": "b113a199a9fb91525b1a0a755dc924064a1a80fbdcb7617b4439767864768589",
       "rules": [
@@ -2594,7 +2734,7 @@
     {
       "kind": "normal-form",
       "ref": "agents.run",
-      "detail": "34 proven rules"
+      "detail": "36 proven rules"
     },
     {
       "kind": "normal-form",
@@ -2639,7 +2779,7 @@
     {
       "kind": "normal-form",
       "ref": "agents.spawn",
-      "detail": "37 proven rules"
+      "detail": "39 proven rules"
     },
     {
       "kind": "normal-form",
@@ -2690,6 +2830,21 @@
       "kind": "normal-form",
       "ref": "compact.request",
       "detail": "8 proven rules"
+    },
+    {
+      "kind": "normal-form",
+      "ref": "components.apply",
+      "detail": "10 proven rules"
+    },
+    {
+      "kind": "normal-form",
+      "ref": "components.describe",
+      "detail": "1 proven rules"
+    },
+    {
+      "kind": "normal-form",
+      "ref": "components.plan",
+      "detail": "9 proven rules"
     },
     {
       "kind": "normal-form",
@@ -2818,6 +2973,11 @@
     },
     {
       "kind": "normal-form",
+      "ref": "prewalk.plan",
+      "detail": "4 proven rules"
+    },
+    {
+      "kind": "normal-form",
       "ref": "schema.abort",
       "detail": "3 proven rules"
     },
@@ -2873,5 +3033,5 @@
     "afterScore": 0,
     "reasons": []
   },
-  "evidenceDigest": "850cc3a1c488c93d2548a93c20e58ec6f4ae15916688f1cdc280f288b9a4ffa1"
+  "evidenceDigest": "3133dd512646b952c77c323c52fb742a5756dd102b8f4202b880ca61b2fd3bcf"
 }

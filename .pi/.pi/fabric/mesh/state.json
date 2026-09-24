@@ -5,15 +5,15 @@
       "key": "topology/peer-seq",
       "value": {
         "format": 1,
-        "next": 71
+        "next": 81
       },
-      "version": 71,
-      "updatedAt": 1789711621657,
+      "version": 81,
+      "updatedAt": 1790217899779,
       "updatedBy": {
-        "id": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+        "id": "session:01a0d13e-02b9-71b3-b3db-9fb1717a493b",
         "name": "main",
         "kind": "main",
-        "sessionId": "01a0b31f-ec41-7648-a59a-2f12b8eaa334"
+        "sessionId": "01a0d13e-02b9-71b3-b3db-9fb1717a493b"
       }
     },
     "topology/hosts/3494d914ba29093ffef25f5ab35847b4dc9286a3618ae6b365bffe526f892de3": {
@@ -106,45 +106,45 @@
         "sessionId": "01a08eb2-4d34-7719-9270-f22bb7103280"
       }
     },
-    "sessions/01a0b31f-ec41-7648-a59a-2f12b8eaa334": {
-      "key": "sessions/01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+    "sessions/01a0d14a-4726-7349-8737-dde429f19825": {
+      "key": "sessions/01a0d14a-4726-7349-8737-dde429f19825",
       "value": {
-        "id": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
-        "name": "PI-71",
-        "label": "PI-71",
+        "id": "session:01a0d14a-4726-7349-8737-dde429f19825",
+        "name": "PI-80",
+        "label": "PI-80",
         "kind": "peer",
-        "status": "running",
+        "status": "idle",
         "runner": "pi",
         "transport": "host",
         "cwd": "/Users/hoon/dotfiles/.pi",
-        "sessionId": "01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+        "sessionId": "01a0d14a-4726-7349-8737-dde429f19825",
         "model": "ollama-cloud/deepseek-v4.1-flash",
-        "thinking": "off",
-        "startedAt": 1789711621636,
-        "updatedAt": 1789711628933,
+        "thinking": "high",
+        "startedAt": 1790217726982,
+        "updatedAt": 1790218307047,
         "pendingMessages": false,
         "local": false
       },
-      "version": 9,
-      "updatedAt": 1789711628933,
+      "version": 215,
+      "updatedAt": 1790218307048,
       "updatedBy": {
-        "id": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+        "id": "session:01a0d14a-4726-7349-8737-dde429f19825",
         "name": "main",
         "kind": "main",
-        "sessionId": "01a0b31f-ec41-7648-a59a-2f12b8eaa334"
+        "sessionId": "01a0d14a-4726-7349-8737-dde429f19825"
       }
     },
-    "topology/participants/c1bf0fba52dd607a5fe22f6dbcb685c445ae782a2b460aaa8af0379e11eeb1b6": {
-      "key": "topology/participants/c1bf0fba52dd607a5fe22f6dbcb685c445ae782a2b460aaa8af0379e11eeb1b6",
+    "topology/participants/affb6409e6c53dcd1028360e3cfb201d5c7265f6f3072b30e9e88580c99a0770": {
+      "key": "topology/participants/affb6409e6c53dcd1028360e3cfb201d5c7265f6f3072b30e9e88580c99a0770",
       "value": {
         "format": 1,
-        "id": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+        "id": "session:01a0d14a-4726-7349-8737-dde429f19825",
         "kind": "root",
-        "rootId": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
-        "ownerHostId": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
-        "ownerIdentityId": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+        "rootId": "session:01a0d14a-4726-7349-8737-dde429f19825",
+        "ownerHostId": "session:01a0d14a-4726-7349-8737-dde429f19825",
+        "ownerIdentityId": "session:01a0d14a-4726-7349-8737-dde429f19825",
         "name": "main",
-        "status": "running",
+        "status": "idle",
         "runner": "pi",
         "transport": "host",
         "capabilities": [
@@ -153,52 +153,110 @@
           "fabric"
         ],
         "cwd": "/Users/hoon/dotfiles/.pi",
-        "sessionId": "01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+        "sessionId": "01a0d14a-4726-7349-8737-dde429f19825",
         "model": "ollama-cloud/deepseek-v4.1-flash",
-        "thinking": "off",
-        "startedAt": 1789711621636,
-        "updatedAt": 1789711628933,
+        "thinking": "high",
+        "startedAt": 1790217726982,
+        "updatedAt": 1790218307047,
         "pendingMessages": false,
         "controlProtocol": "v1",
-        "label": "PI-71"
+        "label": "PI-80"
       },
-      "version": 9,
-      "updatedAt": 1789711628935,
+      "version": 215,
+      "updatedAt": 1790218307051,
       "updatedBy": {
-        "id": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+        "id": "session:01a0d14a-4726-7349-8737-dde429f19825",
         "name": "main",
         "kind": "main",
-        "sessionId": "01a0b31f-ec41-7648-a59a-2f12b8eaa334"
+        "sessionId": "01a0d14a-4726-7349-8737-dde429f19825"
       }
     },
-    "topology/hosts/c1bf0fba52dd607a5fe22f6dbcb685c445ae782a2b460aaa8af0379e11eeb1b6": {
-      "key": "topology/hosts/c1bf0fba52dd607a5fe22f6dbcb685c445ae782a2b460aaa8af0379e11eeb1b6",
+    "topology/hosts/affb6409e6c53dcd1028360e3cfb201d5c7265f6f3072b30e9e88580c99a0770": {
+      "key": "topology/hosts/affb6409e6c53dcd1028360e3cfb201d5c7265f6f3072b30e9e88580c99a0770",
       "value": {
         "format": 1,
-        "id": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
-        "rootId": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+        "id": "session:01a0d14a-4726-7349-8737-dde429f19825",
+        "rootId": "session:01a0d14a-4726-7349-8737-dde429f19825",
         "identity": {
-          "id": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+          "id": "session:01a0d14a-4726-7349-8737-dde429f19825",
           "name": "main",
           "kind": "main",
-          "sessionId": "01a0b31f-ec41-7648-a59a-2f12b8eaa334"
+          "sessionId": "01a0d14a-4726-7349-8737-dde429f19825"
         },
-        "startedAt": 1789711621637,
-        "updatedAt": 1789711628936,
-        "expiresAt": 1789711643936
+        "startedAt": 1790217726982,
+        "updatedAt": 1790218307052,
+        "expiresAt": 1790218322052
       },
-      "version": 9,
-      "updatedAt": 1789711628937,
+      "version": 215,
+      "updatedAt": 1790218307053,
       "updatedBy": {
-        "id": "session:01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+        "id": "session:01a0d14a-4726-7349-8737-dde429f19825",
         "name": "main",
         "kind": "main",
-        "sessionId": "01a0b31f-ec41-7648-a59a-2f12b8eaa334"
+        "sessionId": "01a0d14a-4726-7349-8737-dde429f19825"
+      }
+    },
+    "topology/participants/fbf124edae8999cfe72d0b6d9d04618ca8a4368c6f3574d0809627628e6bd751": {
+      "key": "topology/participants/fbf124edae8999cfe72d0b6d9d04618ca8a4368c6f3574d0809627628e6bd751",
+      "value": {
+        "format": 1,
+        "id": "session:01a0d13e-02b9-71b3-b3db-9fb1717a493b",
+        "kind": "root",
+        "rootId": "session:01a0d13e-02b9-71b3-b3db-9fb1717a493b",
+        "ownerHostId": "session:01a0d13e-02b9-71b3-b3db-9fb1717a493b",
+        "ownerIdentityId": "session:01a0d13e-02b9-71b3-b3db-9fb1717a493b",
+        "name": "main",
+        "status": "idle",
+        "runner": "pi",
+        "transport": "host",
+        "capabilities": [],
+        "cwd": "/Users/hoon/dotfiles/.pi",
+        "sessionId": "01a0d13e-02b9-71b3-b3db-9fb1717a493b",
+        "model": "ollama-cloud/deepseek-v4.1-flash",
+        "thinking": "low",
+        "startedAt": 1790217899774,
+        "updatedAt": 1790218313278,
+        "pendingMessages": false,
+        "controlProtocol": "v1",
+        "label": "PI-81"
+      },
+      "version": 343,
+      "updatedAt": 1790218313282,
+      "updatedBy": {
+        "id": "session:01a0d13e-02b9-71b3-b3db-9fb1717a493b",
+        "name": "main",
+        "kind": "main",
+        "sessionId": "01a0d13e-02b9-71b3-b3db-9fb1717a493b"
+      }
+    },
+    "topology/hosts/fbf124edae8999cfe72d0b6d9d04618ca8a4368c6f3574d0809627628e6bd751": {
+      "key": "topology/hosts/fbf124edae8999cfe72d0b6d9d04618ca8a4368c6f3574d0809627628e6bd751",
+      "value": {
+        "format": 1,
+        "id": "session:01a0d13e-02b9-71b3-b3db-9fb1717a493b",
+        "rootId": "session:01a0d13e-02b9-71b3-b3db-9fb1717a493b",
+        "identity": {
+          "id": "session:01a0d13e-02b9-71b3-b3db-9fb1717a493b",
+          "name": "main",
+          "kind": "main",
+          "sessionId": "01a0d13e-02b9-71b3-b3db-9fb1717a493b"
+        },
+        "startedAt": 1790217899775,
+        "updatedAt": 1790218313285,
+        "expiresAt": 1790218328285
+      },
+      "version": 343,
+      "updatedAt": 1790218313286,
+      "updatedBy": {
+        "id": "session:01a0d13e-02b9-71b3-b3db-9fb1717a493b",
+        "name": "main",
+        "kind": "main",
+        "sessionId": "01a0d13e-02b9-71b3-b3db-9fb1717a493b"
       }
     }
   },
   "versions": {
-    "topology/peer-seq": 71,
+    "topology/peer-seq": 81,
     "topology/hosts/5d76581ee0c0dba9c5b563c3732ac1310c5358e750bc1786dcc2c8e7c6f0f102": 8598,
     "sessions/01a08c44-2ee4-70c5-afab-0fdacd490954": 8597,
     "topology/participants/5d76581ee0c0dba9c5b563c3732ac1310c5358e750bc1786dcc2c8e7c6f0f102": 8598,
@@ -364,9 +422,33 @@
     "sessions/01a0b2a7-45cb-7648-a59a-2f11a3274e9a": 1623,
     "topology/participants/abc84838974ebfc18f6084ac5bdd8ea4ff7d33d55193109602bbbe09c14497c5": 1624,
     "topology/hosts/abc84838974ebfc18f6084ac5bdd8ea4ff7d33d55193109602bbbe09c14497c5": 1624,
-    "sessions/01a0b31f-ec41-7648-a59a-2f12b8eaa334": 9,
-    "topology/participants/c1bf0fba52dd607a5fe22f6dbcb685c445ae782a2b460aaa8af0379e11eeb1b6": 9,
-    "topology/hosts/c1bf0fba52dd607a5fe22f6dbcb685c445ae782a2b460aaa8af0379e11eeb1b6": 9
+    "sessions/01a0b31f-ec41-7648-a59a-2f12b8eaa334": 41,
+    "topology/participants/c1bf0fba52dd607a5fe22f6dbcb685c445ae782a2b460aaa8af0379e11eeb1b6": 42,
+    "topology/hosts/c1bf0fba52dd607a5fe22f6dbcb685c445ae782a2b460aaa8af0379e11eeb1b6": 42,
+    "sessions/01a0b322-7edd-7648-a59a-2f1444c66b7f": 136,
+    "topology/participants/f3a6dc733a3e437b6e49a5f3d3a74722be21f74e41b3fd5bac2e35736a15417c": 138,
+    "topology/hosts/f3a6dc733a3e437b6e49a5f3d3a74722be21f74e41b3fd5bac2e35736a15417c": 138,
+    "sessions/01a0b378-1ba3-710c-a237-8cb9fc9737cc": 1182,
+    "topology/participants/9a7062f6e2b3ad02971b5f04b418c0624fcb44437920cf207e31731ebac295ec": 1183,
+    "topology/hosts/9a7062f6e2b3ad02971b5f04b418c0624fcb44437920cf207e31731ebac295ec": 1183,
+    "sessions/01a0b3ce-3e18-710c-a237-8cbae53b0327": 82639,
+    "topology/participants/3ef3622725e103853249bd6a4df3525ff6054c0ef1a2939debef675bacb81f93": 82641,
+    "topology/hosts/3ef3622725e103853249bd6a4df3525ff6054c0ef1a2939debef675bacb81f93": 82640,
+    "sessions/01a0bab3-1b04-70d9-90aa-d4d268d2ad6c": 41603,
+    "topology/participants/002100a8b364396302ade555da7d1542e46d139b07b531b42263324da124034d": 41607,
+    "topology/hosts/002100a8b364396302ade555da7d1542e46d139b07b531b42263324da124034d": 41604,
+    "sessions/01a0c718-5377-743f-8771-57391b883009": 293,
+    "topology/participants/b16a365a3976db8c46f28e66e4a8c8581565dccf4295dbab68762e2ff7ee81e9": 294,
+    "topology/hosts/b16a365a3976db8c46f28e66e4a8c8581565dccf4295dbab68762e2ff7ee81e9": 294,
+    "sessions/01a0c723-5ddb-74cf-9170-1f130d69d209": 1797,
+    "topology/participants/524a95419d7d5d2910c638cf08c7ae21760a324e70884f190d8698a25f760e84": 1798,
+    "topology/hosts/524a95419d7d5d2910c638cf08c7ae21760a324e70884f190d8698a25f760e84": 1798,
+    "sessions/01a0d13e-02b9-71b3-b3db-9fb1717a493b": 341,
+    "topology/participants/fbf124edae8999cfe72d0b6d9d04618ca8a4368c6f3574d0809627628e6bd751": 343,
+    "topology/hosts/fbf124edae8999cfe72d0b6d9d04618ca8a4368c6f3574d0809627628e6bd751": 343,
+    "sessions/01a0d14a-4726-7349-8737-dde429f19825": 215,
+    "topology/participants/affb6409e6c53dcd1028360e3cfb201d5c7265f6f3072b30e9e88580c99a0770": 215,
+    "topology/hosts/affb6409e6c53dcd1028360e3cfb201d5c7265f6f3072b30e9e88580c99a0770": 215
   },
   "tombstoneOrder": [
     "sessions/01a08c44-2ee4-70c5-afab-0fdacd490954",
@@ -530,6 +612,28 @@
     "topology/hosts/2be4e1467cdfc2f026ccf6aa6e201c5a0174c6e8b16cf6c8720ed9ca0782afb0",
     "sessions/01a0b2a7-45cb-7648-a59a-2f11a3274e9a",
     "topology/participants/abc84838974ebfc18f6084ac5bdd8ea4ff7d33d55193109602bbbe09c14497c5",
-    "topology/hosts/abc84838974ebfc18f6084ac5bdd8ea4ff7d33d55193109602bbbe09c14497c5"
+    "topology/hosts/abc84838974ebfc18f6084ac5bdd8ea4ff7d33d55193109602bbbe09c14497c5",
+    "sessions/01a0b31f-ec41-7648-a59a-2f12b8eaa334",
+    "topology/participants/c1bf0fba52dd607a5fe22f6dbcb685c445ae782a2b460aaa8af0379e11eeb1b6",
+    "topology/hosts/c1bf0fba52dd607a5fe22f6dbcb685c445ae782a2b460aaa8af0379e11eeb1b6",
+    "sessions/01a0b322-7edd-7648-a59a-2f1444c66b7f",
+    "topology/participants/f3a6dc733a3e437b6e49a5f3d3a74722be21f74e41b3fd5bac2e35736a15417c",
+    "topology/hosts/f3a6dc733a3e437b6e49a5f3d3a74722be21f74e41b3fd5bac2e35736a15417c",
+    "sessions/01a0b378-1ba3-710c-a237-8cb9fc9737cc",
+    "topology/participants/9a7062f6e2b3ad02971b5f04b418c0624fcb44437920cf207e31731ebac295ec",
+    "topology/hosts/9a7062f6e2b3ad02971b5f04b418c0624fcb44437920cf207e31731ebac295ec",
+    "sessions/01a0bab3-1b04-70d9-90aa-d4d268d2ad6c",
+    "topology/participants/002100a8b364396302ade555da7d1542e46d139b07b531b42263324da124034d",
+    "topology/hosts/002100a8b364396302ade555da7d1542e46d139b07b531b42263324da124034d",
+    "sessions/01a0c718-5377-743f-8771-57391b883009",
+    "topology/participants/b16a365a3976db8c46f28e66e4a8c8581565dccf4295dbab68762e2ff7ee81e9",
+    "topology/hosts/b16a365a3976db8c46f28e66e4a8c8581565dccf4295dbab68762e2ff7ee81e9",
+    "sessions/01a0c723-5ddb-74cf-9170-1f130d69d209",
+    "topology/participants/524a95419d7d5d2910c638cf08c7ae21760a324e70884f190d8698a25f760e84",
+    "topology/hosts/524a95419d7d5d2910c638cf08c7ae21760a324e70884f190d8698a25f760e84",
+    "sessions/01a0b3ce-3e18-710c-a237-8cbae53b0327",
+    "topology/participants/3ef3622725e103853249bd6a4df3525ff6054c0ef1a2939debef675bacb81f93",
+    "topology/hosts/3ef3622725e103853249bd6a4df3525ff6054c0ef1a2939debef675bacb81f93",
+    "sessions/01a0d13e-02b9-71b3-b3db-9fb1717a493b"
   ]
 }

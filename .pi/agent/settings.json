@@ -1,13 +1,12 @@
 {
   "quietStartup": true,
-  "lastChangelogVersion": "0.85.1",
+  "lastChangelogVersion": "0.87.1",
   "theme": "gruvbox-material",
   "defaultProvider": "ollama-cloud",
   "defaultModel": "deepseek-v4.1-flash",
   "defaultThinkingLevel": "high",
   "externalEditor": "tmux display-popup -w 90% -h 85% -E nvim",
   "packages": [
-    "npm:@plannotator/pi-extension",
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:pi-blackhole",
     "npm:pi-rtk-optimizer",
@@ -22,7 +21,9 @@
     "-skills/vercel-react-best-practices/SKILL.md",
     "-skills/question-distiller.disabled/SKILL.md"
   ],
-  "extensions": [],
+  "extensions": [
+    "-extensions/agent/thinklevel/index.ts"
+  ],
   "hideThinkingBlock": true,
   "compaction": {
     "enabled": true
@@ -30,11 +31,9 @@
   "doubleEscapeAction": "none",
   "tuiMode": "regular",
   "enabledModels": [
-    "ollama-cloud/deepseek-v4-flash:0731",
     "ollama-cloud/glm-5.3-flash",
-    "deepseek/deepseek-v4-flash",
-    "jiji/gpt-5.6-luna",
-    "ollama-cloud/deepseek-v4.1-flash"
+    "ollama-cloud/deepseek-v4.1-flash",
+    "deepseek/deepseek-flash"
   ],
   "outputPad": 1,
   "terminal": {

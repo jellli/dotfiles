@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sessions": {
+    "01a0cc33-d7f5-74ae-9b5f-e31974703c99": {
+      "sessionId": "01a0cc33-d7f5-74ae-9b5f-e31974703c99",
+      "cwd": "/Users/hoon",
+      "sessionFile": "/Users/hoon/.pi/agent/sessions/--Users-hoon--/2026-09-23T02-59-04-823Z_01a0cc33-d7f5-74ae-9b5f-e31974703c99.jsonl",
+      "updatedAt": "2026-09-23T02:59:20.475Z"
+    },
+    "01a0cc34-72e4-720e-a920-8c2c834110dd": {
+      "sessionId": "01a0cc34-72e4-720e-a920-8c2c834110dd",
+      "cwd": "/Users/hoon/work/kuanghu-front",
+      "sessionFile": "/Users/hoon/.pi/agent/sessions/--Users-hoon-work-kuanghu-front--/2026-09-23T02-59-44-484Z_01a0cc34-72e4-720e-a920-8c2c834110dd.jsonl",
+      "updatedAt": "2026-09-23T02:59:47.808Z"
+    },
+    "01a0cc35-3c16-7651-b970-0fcb7604aaaf": {
+      "sessionId": "01a0cc35-3c16-7651-b970-0fcb7604aaaf",
+      "cwd": "/Users/hoon",
+      "sessionFile": "/Users/hoon/.pi/agent/sessions/--Users-hoon--/2026-09-23T03-00-35-991Z_01a0cc35-3c16-7651-b970-0fcb7604aaaf.jsonl",
+      "updatedAt": "2026-09-23T03:00:40.365Z"
+    },
+    "01a0cc35-47a1-7074-89e9-74db95de689b": {
+      "sessionId": "01a0cc35-47a1-7074-89e9-74db95de689b",
+      "cwd": "/Users/hoon/dotfiles",
+      "sessionFile": "/Users/hoon/.pi/agent/sessions/--Users-hoon-dotfiles--/2026-09-23T03-00-38-945Z_01a0cc35-47a1-7074-89e9-74db95de689b.jsonl",
+      "updatedAt": "2026-09-23T03:00:42.902Z"
+    },
+    "01a0cc35-8e0c-71de-8f1d-e056c9915519": {
+      "sessionId": "01a0cc35-8e0c-71de-8f1d-e056c9915519",
+      "cwd": "/Users/hoon/dotfiles",
+      "sessionFile": "/Users/hoon/.pi/agent/sessions/--Users-hoon-dotfiles--/2026-09-23T03-00-56-972Z_01a0cc35-8e0c-71de-8f1d-e056c9915519.jsonl",
+      "updatedAt": "2026-09-23T03:01:00.650Z"
+    }
+  }
+}
