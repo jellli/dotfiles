@@ -5,8 +5,7 @@
 # `stow ~/dotfiles` - that links ~/.pi -> dotfiles/.pi, which carries
 # settings.json, extensions/ and everything tracked. This script then restores
 # the machine-local pieces that .gitignore deliberately keeps out of git:
-# node, the pi package, extension devDeps/builds, package patches, and the
-# ~/.agents symlink.
+# node, the pi package, extension devDeps/builds, and the ~/.agents symlink.
 set -euo pipefail
 
 NODE_REQUIRED="24.15.0"                 # fnm default; pi needs >= 22.19.0
@@ -37,7 +36,6 @@ node --version
 say "pi package (npm)"
 npm install -g --ignore-scripts "$PI_PACKAGE"
 command -v pi >/dev/null && pi --version
-"$HOME/dotfiles/scripts/patch-pi-packages.sh"
 
 say "Extension devDeps + bundles"
 if [ ! -d "$EXT_DIR" ]; then
@@ -71,5 +69,4 @@ Still manual, by design:
 Useful checks:
   pi list                        # configured packages + where they resolve from
   PI_TIMING=1 pi                 # per-extension startup timings
-  scripts/patch-pi-packages.sh   # re-run after `pi update`
 EOF

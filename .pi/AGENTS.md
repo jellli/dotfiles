@@ -33,11 +33,3 @@ compile on each launch). Bundles fix that:
   brave-search, ollama-web-fetch) must import the same compiled copy, otherwise
   the single card lifecycle registry splits and `/reload` leaks hooks.
 
-## Installed package patches
-
-`npm:pi-blackhole` ships its own tsup bundle but points `pi.extensions` at
-`./index.ts`, so pi loaded 105 TS modules instead of that bundle (~320ms per
-launch). `scripts/patch-pi-packages.sh` rewrites the manifest to
-`./dist/index.js`; it is idempotent and must be re-run after `pi update`
-(`scripts/setup-pi.sh` calls it). Verify with `PI_TIMING=1 pi`.
-
