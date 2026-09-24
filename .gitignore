@@ -14,4 +14,9 @@
 .pi/agent/models-store.json
 .pi/agent/plannotator-enhancer.log
 .pi/agent/pi-speeed-stats.json
+.pi/agent/crashes.json
+.pi/pi-acp/
+# runtime state written when pi runs with cwd inside the repo
+.pi/.pi/
+.config/*/.pi/
 .pi/rules/
