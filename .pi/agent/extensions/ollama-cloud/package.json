@@ -5,7 +5,7 @@
   "type": "module",
   "pi": {
     "extensions": [
-      "./index.js"
+      "./index.ts"
     ]
   },
   "description": "Ollama Cloud model provider for pi (local fork of pi-ollama-cloud, provider + usage command only)"
