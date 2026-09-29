@@ -85,11 +85,17 @@ export function proxyProviderConfig(
   };
 }
 
-export function directProviderConfig(route: ProviderRoute): {
-  baseUrl: string;
+export function directProviderConfig(_route: ProviderRoute): {
   headers: Record<string, never>;
 } {
-  return { baseUrl: route.upstream, headers: {} };
+  // Direct mode must keep each provider's own registration untouched: the
+  // proxy join appends /v1 to the upstream header, but a provider's real
+  // baseUrl may need /v1 itself (e.g. ollama-cloud → https://ollama.com/v1).
+  // Overriding baseUrl here sent ollama-cloud to https://ollama.com/chat/
+  // completions, which returns ollama's web 404 page. Clearing only the
+  // proxy header restores the provider's normal auth/model configuration;
+  // pi's re-registration preserves fields left undefined.
+  return { headers: {} };
 }
 
 export default function (pi: ExtensionAPI): void {
