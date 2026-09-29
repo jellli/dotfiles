@@ -1,0 +1,18 @@
+{
+  "providers": {
+    "4router": {
+      "baseUrl": "https://4router.net",
+      "api": "anthropic-messages",
+      "models": [
+        {
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5 (4router)",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 200000,
+          "maxTokens": 32000
+        }
+      ]
+    }
+  }
+}
