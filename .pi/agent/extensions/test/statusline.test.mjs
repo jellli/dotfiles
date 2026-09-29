@@ -43,7 +43,6 @@ function view(over = {}) {
     usage: null,
     totals: { input: 0, output: 0 },
     speed: { streaming: false, live: null, last: null },
-    phase: null,
     frame: 0,
     frames: FRAMES,
     ...over,
@@ -60,7 +59,6 @@ function view(over = {}) {
       usage: { tokens: 40_000, window: 200_000, percent: 20 },
       totals: { input: 1234, output: 567 },
       speed: { streaming: true, live: 60, last: null },
-      phase: "executing",
     }),
     200,
     theme,
@@ -68,7 +66,7 @@ function view(over = {}) {
   assert.equal(rows.length, 2, "footer is two rows");
   assert.equal(rows[0], "", "first row is the leading blank");
   const left = "dotfiles / main \ue900 60t/s";
-  const right = "▶ 执行模式 20% █░░░░░ 输入1.2k 输出567";
+  const right = "20% █░░░░░ 输入1.2k 输出567";
   assert.ok(rows[1].startsWith(`${left} `), `left side: ${rows[1]}`);
   assert.ok(rows[1].endsWith(right), `right side: ${rows[1]}`);
   assert.match(
@@ -84,7 +82,6 @@ function view(over = {}) {
       ["muted", "main"],
       ["accent", "\ue900 "],
       ["accent", "60t/s"],
-      ["accent", "▶ 执行模式"],
       ["muted", "20%"],
       ["success", "█░░░░░"],
       ["muted", "输入1.2k 输出567"],
@@ -109,26 +106,6 @@ function view(over = {}) {
       ["dim", "输入? 输出?"],
     ]),
   );
-}
-
-// ── view: phase chips ────────────────────────────────────────────
-for (const [phase, chip] of [
-  ["planning", ["warning", "⏸ 计划模式"]],
-  ["executing", ["accent", "▶ 执行模式"]],
-  ["idle", ["dim", "∘ 空闲模式"]],
-]) {
-  const theme = fakeTheme();
-  const line = footerRows(view({ phase }), 80, theme)[1];
-  assert.ok(line.includes(chip[1]), `${phase} chip text`);
-  assert.ok(
-    theme.calls.some(([c, t]) => c === chip[0] && t === chip[1]),
-    `${phase} chip uses ${chip[0]}`,
-  );
-}
-{
-  const theme = fakeTheme();
-  const line = footerRows(view({ phase: null }), 80, theme)[1];
-  assert.ok(!/计划模式|执行模式|空闲模式/.test(line), "no chip when no phase");
 }
 
 // ── view: rate colouring and bar colour scale ────────────────────
@@ -188,7 +165,6 @@ for (const [tokens, color] of [
       usage: { tokens: 190_000, window: 200_000, percent: 95 },
       totals: { input: 1_234_567, output: 987_654 },
       speed: { streaming: false, live: null, last: 1234 },
-      phase: "planning",
     }),
   ];
   const wide = footerRows(...args, 200, fakeTheme())[1];
@@ -296,7 +272,7 @@ assert.deepEqual(
       type: "message",
       message: { role: "assistant", usage: { input: 10, output: 20 } },
     },
-    { type: "custom", customType: "plannotator", data: { phase: "idle" } },
+    { type: "custom", customType: "unrelated", data: { note: "skipped" } },
     { type: "message", message: { role: "user", usage: { input: 9 } } },
     {
       type: "message",

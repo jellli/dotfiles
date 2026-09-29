@@ -11,26 +11,14 @@ import type { SpeedSnapshot } from "./speed.js";
 /** The subset of the host theme the footer uses. */
 export type RenderTheme = { fg(color: string, text: string): string };
 
-export type FooterPhase = "planning" | "executing" | "idle" | null;
-
 export type FooterView = {
   gitRoot: string;
   branch: string;
   usage: { tokens: number; window: number; percent: number | null } | null;
   totals: { input: number; output: number };
   speed: SpeedSnapshot;
-  phase: FooterPhase;
   frame: number;
   frames: readonly string[];
-};
-
-const PHASE_CHIP: Record<
-  Exclude<FooterPhase, null>,
-  readonly [string, string]
-> = {
-  planning: ["warning", "⏸ 计划模式"],
-  executing: ["accent", "▶ 执行模式"],
-  idle: ["dim", "∘ 空闲模式"],
 };
 
 /** Context-usage bar: 6 cells, filled by fraction. */
@@ -91,11 +79,7 @@ export function footerRows(
   }
   left = left ? `${left} ${cat}${speed}` : `${cat}${speed}`;
 
-  const tokenBlock = `${theme.fg("muted", pl)} ${bc(bar(r, 6))} ${totals}`;
-  const chip = view.phase ? PHASE_CHIP[view.phase] : null;
-  const right = chip
-    ? `${theme.fg(chip[0], chip[1])} ${tokenBlock}`
-    : tokenBlock;
+  const right = `${theme.fg("muted", pl)} ${bc(bar(r, 6))} ${totals}`;
 
   const lw = visibleWidth(left);
   const rw = visibleWidth(right);

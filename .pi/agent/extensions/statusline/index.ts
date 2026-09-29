@@ -1,7 +1,7 @@
 /**
  * Statusline footer extension: nvim-style footer with per-session token usage.
  *
- * Footer:  git-root / branch 🐱 t/s    plan-chip pct% [bar] ↑in ↓out
+ * Footer:  git-root / branch 🐱 t/s    pct% [bar] ↑in ↓out
  *
  * This file is the only adapter: it wires host events to the pure modules next
  * to it (`speed.ts` metering, `frame.ts` animation clock, `view.ts` rendering)
@@ -16,39 +16,11 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { advanceFrame, frameInterval, type FrameState } from "./frame.js";
 import { createSpeedTracker, usageTotals } from "./speed.js";
-import { footerRows, type FooterPhase, type FooterView } from "./view.js";
+import { footerRows, type FooterView } from "./view.js";
 
 /** RunCat cat frames (private-use glyphs from runcat.ttf). Swapping this array
  * is the whole glyph decision - see the D9 open question in the spec. */
 const RUNCAT_FRAMES = ["\ue900", "\ue901", "\ue902", "\ue903", "\ue904"];
-
-const PHASES: readonly string[] = ["planning", "executing", "idle"];
-
-// ── plannotator phase (from persisted session entries) ─────────────
-// Reverse scan: the newest plannotator entry usually sits at the end, and the
-// phase has no event of its own (non-goal in the spec).
-
-interface PlnEntry {
-  type?: string;
-  customType?: string;
-  data?: { phase?: string };
-}
-
-function plannotatorPhase(entries: readonly unknown[]): FooterPhase {
-  for (let i = entries.length - 1; i >= 0; i--) {
-    const e = entries[i] as PlnEntry;
-    if (
-      e?.type === "custom" &&
-      e.customType === "plannotator" &&
-      typeof e.data?.phase === "string"
-    ) {
-      return PHASES.includes(e.data.phase)
-        ? (e.data.phase as FooterPhase)
-        : null;
-    }
-  }
-  return null;
-}
 
 // ── extension ─────────────────────────────────────────────────────
 
@@ -105,11 +77,6 @@ export default function (pi: ExtensionAPI): void {
     footer?.rearm();
     footer?.requestRender();
   });
-
-  // A plannotator phase transition lands in the transcript without an event of
-  // its own; these are the points where the chip may change.
-  pi.on("turn_end", () => footer?.requestRender());
-  pi.on("agent_end", () => footer?.requestRender());
 
   pi.on("session_start", async (_ev, ctx) => {
     await gitName(ctx.cwd);
@@ -180,7 +147,6 @@ export default function (pi: ExtensionAPI): void {
                 : null,
             totals,
             speed: tracker.snapshot(),
-            phase: plannotatorPhase(ctx.sessionManager.getEntries()),
             frame: frameState.frame,
             frames: RUNCAT_FRAMES,
           };

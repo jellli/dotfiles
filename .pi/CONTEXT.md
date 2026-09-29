@@ -57,7 +57,7 @@ The persistent todo overview widget above the editor; only the word "Todos" in i
 ## Statusline footer
 
 **Footer view**:
-One session snapshot in, two lines out: `footerRows(view, width, theme)` in `agent/extensions/statusline/view.ts` takes git root, branch, context usage, token totals, **Speed tracker** state, plannotator phase, and the animation frame (with the glyph set) and returns the footer rows. Everything variable — the frame and the glyphs included — is a field of the view, so the module keeps no session state and reads colours per call.
+One session snapshot in, two lines out: `footerRows(view, width, theme)` in `agent/extensions/statusline/view.ts` takes git root, branch, context usage, token totals, **Speed tracker** state, and the animation frame (with the glyph set) and returns the footer rows. Everything variable — the frame and the glyphs included — is a field of the view, so the module keeps no session state and reads colours per call.
 _Avoid_: footer widget, statusline component
 
 **Speed tracker**:

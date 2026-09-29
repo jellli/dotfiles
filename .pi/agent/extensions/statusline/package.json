@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "nvim-style statusline footer (git, cat/rate animation, context bar, plannotator chip)",
+  "description": "nvim-style statusline footer (git, cat/rate animation, context bar)",
   "pi": {
     "extensions": [
       "./index.js"
