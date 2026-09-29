@@ -12,10 +12,21 @@
 .pi/agent/mcp-cache.json
 .pi/agent/mcp-npx-cache.json
 .pi/agent/models-store.json
+.pi/agent/models-store.json.lock
 .pi/agent/plannotator-enhancer.log
 .pi/agent/pi-speeed-stats.json
 .pi/agent/crashes.json
 .pi/pi-acp/
+# build artefacts and backup copies of extension sources
+.pi/agent/**/*.bak
+.pi/agent/extensions-disabled/**/*.js
+# state and caches written while pi runs
+.pi/cache/
+.pi/state/
+# fabric runtime state: derived schemas, observation pool, mesh peers
+.pi/agent/fabric/entropy/compiled.json
+.pi/agent/fabric/entropy/observation-pool.json
+.pi/fabric/mesh/state.json
 # runtime state written when pi runs with cwd inside the repo
 .pi/.pi/
 .config/*/.pi/
