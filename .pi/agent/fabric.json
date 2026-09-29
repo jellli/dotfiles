@@ -21,7 +21,6 @@
     "writeCollapsedLines": 5,
     "editCollapsedLines": 40,
     "grepCollapsedLines": 5,
-    "pathListCollapsedLines": 10,
-    "shikiTheme": "github-dark"
+    "pathListCollapsedLines": 10
   }
 }

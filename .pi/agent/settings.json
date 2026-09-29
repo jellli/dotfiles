@@ -22,9 +22,10 @@
     "-skills/question-distiller.disabled/SKILL.md"
   ],
   "extensions": [
-    "-extensions/agent/thinklevel/index.ts"
+    "-extensions/agent/thinklevel/index.ts",
+    "-extensions/bash-guard.ts"
   ],
-  "hideThinkingBlock": true,
+  "hideThinkingBlock": false,
   "compaction": {
     "enabled": true
   },
