@@ -1,5 +1,6 @@
 local later = require("queue").later
 
+vim.g.qs_highlight_on_keys = { "f", "F", "t", "T" }
 later(function()
 	vim.pack.add({
 		"https://codeberg.org/andyg/leap.nvim",

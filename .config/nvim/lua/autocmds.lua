@@ -12,17 +12,21 @@ local im_cmd = ({
 	Linux = vim.fn.executable("fcitx5-remote") == 1 and { "fcitx5-remote", "-s", "keyboard-us" } or nil,
 })[os]
 
+autocmd("BufReadPost", {
+	callback = function(ev)
+		-- Restore cursor position from last exit
+		if vim.bo[ev.buf].filetype ~= "gitcommit" then
+			vim.cmd('silent! normal! g`"zz')
+		end
+	end,
+})
+
 autocmd("FileType", {
 	pattern = "*",
 	callback = function(ev)
 		-- Disable auto-commenting (c, r, o) and enable smart joining (j)
 		vim.opt_local.formatoptions:remove({ "c", "r", "o" })
 		vim.opt_local.formatoptions:append({ "j" })
-
-		-- Restore cursor position from last exit
-		if vim.bo[ev.buf].filetype ~= "gitcommit" then
-			vim.cmd('silent! normal! g`"zz')
-		end
 
 		-- Close with q
 		local q_ft = {

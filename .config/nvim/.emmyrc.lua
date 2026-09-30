@@ -38,6 +38,7 @@ return {
 			opt .. "/ts-enable.nvim",
 			opt .. "/yanky.nvim",
       opt .. "/supermaven-nvim",
+      opt .. "/mini.statuscolumn",
 		},
 	},
 	diagnostics = {

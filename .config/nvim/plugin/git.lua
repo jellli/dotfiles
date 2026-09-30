@@ -25,7 +25,6 @@ later(function()
 			delay = 500,
 		},
 		current_line_blame_formatter = "  <author>, <author_time:%Y-%m-%d %H:%M:%S>",
-		gh = true,
 	})
 	keymap("n", "[c", "<cmd>Gitsigns nav_hunk prev --target=all --navigation_message=false<cr>", "Previous hunk")
 	keymap("n", "]c", "<cmd>Gitsigns nav_hunk next --target=all --navigation_message=false<cr>", "Next hunk")
