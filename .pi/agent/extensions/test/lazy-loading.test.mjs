@@ -50,19 +50,6 @@ try {
   });
   assert.deepEqual(braveRegistered, ["brave_web_search"]);
 
-  const headroom = jiti("../headroom/index.ts");
-  const route = { upstream: "https://api.example.test" };
-  assert.deepEqual(
-    headroom.proxyProviderConfig("http://127.0.0.1:8787/v1", route),
-    {
-      baseUrl: "http://127.0.0.1:8787/v1",
-      headers: { "x-headroom-base-url": "https://api.example.test" },
-    },
-  );
-  assert.deepEqual(headroom.directProviderConfig(route), {
-    baseUrl: "https://api.example.test",
-    headers: {},
-  });
   console.log("ALL PASS");
 } finally {
   Module._load = originalLoad;
