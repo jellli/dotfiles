@@ -26,5 +26,5 @@ later(function()
 		},
 	})
 
-	Jili.keymap("n", "<leader>fm", require("conform").format)
+	Jili.keymap("n", "<leader>fm", require("conform").format, "Format buffer")
 end)

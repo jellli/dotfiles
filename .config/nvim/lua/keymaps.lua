@@ -10,8 +10,8 @@ keymap("n", "<leader>X", "<cmd>source %<cr>", "Source current file")
 --------------------------------------------------------------------------------
 
 -- Better j/k (respect count)
-keymap("n", "j", [[(v:count > 1 ? 'm`' . v:count : 'g') . 'j']], { expr = true })
-keymap("n", "k", [[(v:count > 1 ? 'm`' . v:count : 'g') . 'k']], { expr = true })
+keymap("n", "j", [[(v:count > 1 ? 'm`' . v:count : 'g') . 'j']], { expr = true, desc = "Down (keep column)" })
+keymap("n", "k", [[(v:count > 1 ? 'm`' . v:count : 'g') . 'k']], { expr = true, desc = "Up (keep column)" })
 
 -- Scroll and center
 keymap("n", "<C-d>", "<C-d>zz", "Scroll down")
@@ -30,20 +30,20 @@ keymap({ "n", "x" }, "gl", "$", "Go to end of line")
 --------------------------------------------------------------------------------
 
 -- Delete without yanking
-keymap("n", "x", '"_x')
-keymap("n", "c", '"_c')
-keymap("n", "C", '"_C')
+keymap("n", "x", '"_x', "Delete char (no yank)")
+keymap("n", "c", '"_c', "Change (no yank)")
+keymap("n", "C", '"_C', "Change to EOL (no yank)")
 
 -- Paste without yanking in visual mode
-keymap("x", "p", '"_dP')
+keymap("x", "p", '"_dP', "Paste (no yank)")
 
 -- Move lines up/down in visual mode
-keymap("x", "J", ":m '>+1<cr>gv=gv")
-keymap("x", "K", ":m '<-2<cr>gv=gv")
+keymap("x", "J", ":m '>+1<cr>gv=gv", "Move lines down")
+keymap("x", "K", ":m '<-2<cr>gv=gv", "Move lines up")
 
 -- Stay in visual mode when indenting
-keymap("x", "<", "<gv")
-keymap("x", ">", ">gv")
+keymap("x", "<", "<gv", "Indent left (keep sel)")
+keymap("x", ">", ">gv", "Indent right (keep sel)")
 
 --------------------------------------------------------------------------------
 -- File
@@ -77,10 +77,10 @@ keymap("n", "<leader>bo", "<cmd>lua require('utils').close_other_buffers()<cr>",
 keymap("n", "<leader>|", "<C-w>v", "Split vertically")
 keymap("n", "<leader>-", "<C-w>s", "Split horizontally")
 
-keymap("n", "<C-h>", ":wincmd h<cr>")
-keymap("n", "<C-j>", ":wincmd j<cr>")
-keymap("n", "<C-k>", ":wincmd k<cr>")
-keymap("n", "<C-l>", ":wincmd l<cr>")
+keymap("n", "<C-h>", ":wincmd h<cr>", "Window left")
+keymap("n", "<C-j>", ":wincmd j<cr>", "Window down")
+keymap("n", "<C-k>", ":wincmd k<cr>", "Window up")
+keymap("n", "<C-l>", ":wincmd l<cr>", "Window right")
 
 --------------------------------------------------------------------------------
 -- Tab
@@ -156,7 +156,7 @@ end
 
 keymap("n", "gy", function()
 	yank_path("%:.")
-end)
+end, "Yank relative path")
 keymap("n", "gY", function()
 	yank_path("%:p")
-end)
+end, "Yank absolute path")
