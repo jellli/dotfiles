@@ -9,7 +9,6 @@ return {
 		library = {
 			"$VIMRUNTIME",
 			opt .. "/blink.cmp",
-			opt .. "/codecompanion.nvim",
 			opt .. "/codediff.nvim",
 			opt .. "/conform.nvim",
 			opt .. "/ex-colors.nvim",

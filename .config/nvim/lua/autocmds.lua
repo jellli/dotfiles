@@ -36,7 +36,6 @@ autocmd("FileType", {
 			"gitsigns-blame",
 			"gitcommit",
 			"startuptime",
-			"codecompanion_cli",
 		}
 		if vim.tbl_contains(q_ft, ev.match) then
 			keymap("n", "q", "<cmd>close<cr>", { buffer = ev.buf, silent = true, nowait = true })

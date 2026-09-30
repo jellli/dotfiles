@@ -273,8 +273,6 @@ return function(name, c)
 		CodeDiffMoveFrom = { fg = c.sand },
 		CodeDiffMoveTo = { fg = c.sand },
 		CodeDiffFiller = { fg = c.bg3 },
-
-		CodeCompanionChatInfoBanner = { link = "Substitute" },
 	}
 
 	for name, spec in pairs(groups) do

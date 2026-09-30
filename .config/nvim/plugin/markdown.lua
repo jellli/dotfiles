@@ -6,7 +6,7 @@ later(function()
 	})
 	require("render-markdown").setup({
 		render_modes = { "n", "v", "c", "t" },
-		file_types = { "codecompanion", "codecompanion_input", "markdown", "nvim-pack" },
+		file_types = { "markdown", "nvim-pack" },
 		sign = { enabled = false },
 		completions = {
 			lsp = { enabled = true },

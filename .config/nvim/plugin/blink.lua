@@ -35,7 +35,6 @@ now(function()
 			completion = { menu = { auto_show = true } },
 		},
 	})
-	pcall(require, "codecompanion.providers.completion.blink.setup")
 end)
 
 later(function()
