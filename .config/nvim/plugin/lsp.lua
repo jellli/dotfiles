@@ -78,12 +78,14 @@ local function on_attach(client, bufnr)
 
 	for _, m in ipairs(mappings) do
 		if client:supports_method(m.method) then
-			keymap("n", m.key, m.action, m.desc)
+			keymap("n", m.key, m.action, { buffer = bufnr, desc = m.desc })
 		end
 	end
 
 	if client:supports_method("textDocument/documentHighlight") then
 		local highlight_augroup = vim.api.nvim_create_augroup("LspCursorHighlight", { clear = false })
+		-- several clients may attach to one buffer: register once per buffer
+		vim.api.nvim_clear_autocmds({ group = highlight_augroup, buffer = bufnr })
 		autocmd({ "CursorHold", "CursorHoldI" }, {
 			buffer = bufnr,
 			group = highlight_augroup,
@@ -102,12 +104,13 @@ local function on_attach(client, bufnr)
 
 		-- dont clear because more than one lsp will attach
 		local inlayHintAugroup = vim.api.nvim_create_augroup("LspInlayHint", { clear = false })
+		vim.api.nvim_clear_autocmds({ group = inlayHintAugroup, buffer = bufnr })
 		autocmd("InsertEnter", {
 			group = inlayHintAugroup,
 			desc = "Auto disable inlay hint",
 			buffer = bufnr,
 			callback = function()
-				if vim.lsp.inlay_hint.is_enabled() then
+				if vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }) then
 					vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
 				end
 			end,
@@ -118,18 +121,19 @@ local function on_attach(client, bufnr)
 			desc = "Auto enable inlay hint",
 			buffer = bufnr,
 			callback = function()
-				if vim.g.inlay_hint and not vim.lsp.inlay_hint.is_enabled() then
+				if vim.g.inlay_hint and not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }) then
 					vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
 				end
 			end,
 		})
-
-		keymap("n", "<leader>th", function()
-			vim.g.inlay_hint = not vim.g.inlay_hint
-			vim.lsp.inlay_hint.enable(vim.g.inlay_hint, { bufnr = bufnr })
-		end, "Toggle Inlay Hints")
 	end
 end
+
+-- global toggle: applies to every buffer, not just the last attached one
+keymap("n", "<leader>th", function()
+	vim.g.inlay_hint = not vim.g.inlay_hint
+	vim.lsp.inlay_hint.enable(vim.g.inlay_hint)
+end, "Toggle Inlay Hints")
 
 autocmd("LspAttach", {
 	callback = function(event)
@@ -187,6 +191,7 @@ autocmd({ "BufReadPost", "BufNewFile" }, {
 			},
 		})
 
+		-- lsp/ also has bashls, cssls, vimdoc_ls: intentionally disabled, keep the configs
 		vim.lsp.enable({
 			"emmylua_ls",
 			"tsc",
