@@ -22,8 +22,8 @@ keymap("n", "n", "nzzzv", "Next search result")
 keymap("n", "N", "Nzzzv", "Previous search result")
 
 -- Line navigation
-keymap({ "n", "v" }, "gh", "^", "Go to start of line")
-keymap({ "n", "v" }, "gl", "$", "Go to end of line")
+keymap({ "n", "x" }, "gh", "^", "Go to start of line")
+keymap({ "n", "x" }, "gl", "$", "Go to end of line")
 
 --------------------------------------------------------------------------------
 -- Editing
@@ -35,15 +35,15 @@ keymap("n", "c", '"_c')
 keymap("n", "C", '"_C')
 
 -- Paste without yanking in visual mode
-keymap("v", "p", '"_dP')
+keymap("x", "p", '"_dP')
 
 -- Move lines up/down in visual mode
-keymap("v", "J", ":m '>+1<cr>gv=gv")
-keymap("v", "K", ":m '<-2<cr>gv=gv")
+keymap("x", "J", ":m '>+1<cr>gv=gv")
+keymap("x", "K", ":m '<-2<cr>gv=gv")
 
 -- Stay in visual mode when indenting
-keymap("v", "<", "<gv")
-keymap("v", ">", ">gv")
+keymap("x", "<", "<gv")
+keymap("x", ">", ">gv")
 
 --------------------------------------------------------------------------------
 -- File
@@ -122,7 +122,7 @@ end, { expr = true, desc = "Escape and clear hlsearch" })
 
 -- Disable space default behavior
 keymap("n", "<Space>", "<Nop>")
-keymap("v", "<Space>", "<Nop>")
+keymap("x", "<Space>", "<Nop>")
 
 -- Macro
 keymap("n", "q", "<nop>")
