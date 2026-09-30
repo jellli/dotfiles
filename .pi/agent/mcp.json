@@ -1,8 +1,12 @@
 {
   "mcpServers": {
-    "Framelink Figma MCP": {
+    "figma": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--stdio"]
+      "args": [
+        "-y",
+        "figma-developer-mcp",
+        "--stdio"
+      ]
     }
   }
 }

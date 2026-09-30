@@ -1,23 +1,25 @@
 {
   "quietStartup": true,
-  "lastChangelogVersion": "0.87.1",
+  "lastChangelogVersion": "0.99.1",
   "theme": "gruvbox-material",
   "defaultProvider": "ollama-cloud",
   "defaultModel": "deepseek-v4.1-flash",
   "defaultThinkingLevel": "high",
   "externalEditor": "tmux display-popup -w 90% -h 85% -E nvim",
+  "defaultTools": [
+    "+codemode"
+  ],
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:pi-blackhole",
     "npm:pi-rtk-optimizer",
-    "npm:pi-fabric",
     "npm:@ff-labs/pi-fff",
     "git:github.com/DietrichGebert/ponytail",
     "git:github.com/NVlabs/SoL-Pi"
   ],
   "skills": [],
   "extensions": [],
-  "hideThinkingBlock": false,
+  "hideThinkingBlock": true,
   "compaction": {
     "enabled": true
   },
