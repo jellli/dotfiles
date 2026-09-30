@@ -113,7 +113,7 @@ now(function()
 	keymap("n", "<leader>sS", fzf.lsp_workspace_symbols, "Workspace symbols")
 	keymap("n", "<leader>sd", fzf.diagnostics_document, "Document diagnostics")
 	keymap("n", "<leader>sD", fzf.diagnostics_workspace, "Workspace diagnostics")
-	keymap("n", "<c-m>", fzf.marks, "Marks")
+	keymap("n", "<leader>sm", fzf.marks, "Marks")
 	keymap("i", "<c-x>p", fzf.complete_path, "Complete path")
 end)
 
