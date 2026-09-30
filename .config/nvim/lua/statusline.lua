@@ -139,7 +139,8 @@ M.filetype_component = function()
 end
 
 M.lsp_component = function()
-	local lsp_msg = #(vim.trim(vim.lsp.status())) > 0 and ("LSP: " .. vim.lsp.status()) or ""
+	local progress = vim.trim(vim.lsp.status()):gsub("%%", "%%%%")
+	local lsp_msg = #progress > 0 and ("LSP: " .. progress) or ""
 	local lsp_count = #vim.lsp.get_clients()
 	return h({
 		{
