@@ -38,4 +38,4 @@ require("vim._core.ui2").enable({
 		targets = "msg",
 	},
 })
-vim.cmd("colorscheme ex-gruvbox-material")
+vim.cmd("colorscheme cinder")
