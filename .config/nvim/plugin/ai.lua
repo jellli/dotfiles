@@ -1,24 +1,23 @@
-local keymap = Jili.keymap
 local later = require("queue").later
 
 later(function()
 	vim.pack.add({
-		"https://github.com/monkoose/neocodeium",
-	})
-	local neocodeium = require("neocodeium")
-	neocodeium.setup({
-		show_label = false,
-		silent = true,
-		filetypes = {
-			c = false,
-			markdown = false,
-			zig = false,
-			rust = false,
-		},
+		"https://github.com/supermaven-inc/supermaven-nvim",
 	})
 
-	keymap("i", "<C-f>", neocodeium.accept, "Accept suggestion")
-	keymap("i", "<A-w>", neocodeium.accept_word, "Accept word")
-	keymap("i", "<A-l>", neocodeium.accept_line, "Accept line")
-	keymap({ "n", "i" }, "<A-c>", neocodeium.clear, "Clear suggestion")
+	local supermaven = require("supermaven-nvim")
+	supermaven.setup({
+		keymaps = {
+			accept_suggestion = "<C-f>",
+			accept_word = "<A-w>",
+			clear_suggestion = "<A-c>",
+		},
+		disable_inline_completion = false,
+		ignore_filetypes = {
+			"c",
+			"markdown",
+			"zig",
+			"rust",
+		},
+	})
 end)

@@ -37,6 +37,7 @@ return {
 			opt .. "/treesj",
 			opt .. "/ts-enable.nvim",
 			opt .. "/yanky.nvim",
+      opt .. "/supermaven-nvim",
 		},
 	},
 	diagnostics = {
