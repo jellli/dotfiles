@@ -15,16 +15,8 @@
     "git:github.com/DietrichGebert/ponytail",
     "git:github.com/NVlabs/SoL-Pi"
   ],
-  "skills": [
-    "-skills/caveman-commit/SKILL.md",
-    "-skills/caveman-review/SKILL.md",
-    "-skills/vercel-react-best-practices/SKILL.md",
-    "-skills/question-distiller.disabled/SKILL.md"
-  ],
-  "extensions": [
-    "-extensions/agent/thinklevel/index.ts",
-    "-extensions/bash-guard.ts"
-  ],
+  "skills": [],
+  "extensions": [],
   "hideThinkingBlock": false,
   "compaction": {
     "enabled": true
