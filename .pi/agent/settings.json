@@ -1,11 +1,11 @@
 {
+  "defaultModel": "group/volc-first",
+  "defaultProvider": "magpie",
   "quietStartup": true,
-  "lastChangelogVersion": "0.99.1",
+  "lastChangelogVersion": "1.5.0",
   "theme": "gruvbox-material",
-  "defaultProvider": "ollama-cloud",
-  "defaultModel": "deepseek-v4.1-flash",
   "defaultThinkingLevel": "high",
-  "externalEditor": "tmux display-popup -w 90% -h 85% -E nvim",
+  "externalEditor": "/Users/hoon/dotfiles/scripts/rex-float.sh nvim",
   "defaultTools": [
     "+codemode"
   ],
@@ -15,7 +15,8 @@
     "npm:pi-rtk-optimizer",
     "npm:@ff-labs/pi-fff",
     "git:github.com/DietrichGebert/ponytail",
-    "git:github.com/NVlabs/SoL-Pi"
+    "git:github.com/NVlabs/SoL-Pi",
+    "git:github.com/badlogic/pi-subagent"
   ],
   "skills": [],
   "extensions": [],
@@ -26,12 +27,17 @@
   "doubleEscapeAction": "none",
   "tuiMode": "regular",
   "enabledModels": [
-    "ollama-cloud/glm-5.3-flash",
-    "ollama-cloud/deepseek-v4.1-flash",
-    "deepseek/deepseek-flash"
+    "deepseek/deepseek-flash",
+    "openrouter/nvidia/nemotron-3.5-super-vl",
+    "magpie/group/volc-first",
+    "magpie/xfastapi/gpt-5.6-sol"
   ],
   "outputPad": 1,
   "terminal": {
     "showTerminalProgress": false
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-blackhole\",\"scope\":\"user\"}": "0.5.16",
+    "{\"source\":\"npm:pi-rtk-optimizer\",\"scope\":\"user\"}": "0.9.0"
   }
 }

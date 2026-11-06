@@ -1,12 +1,13 @@
 {
   "mcpServers": {
-    "figma": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "figma-developer-mcp",
-        "--stdio"
-      ]
+    "hindsight": {
+      "url": "http://127.0.0.1:9177/mcp/pi",
+      "description": "Long-term memory: semantic recall, retain and reflect over facts stored across sessions",
+      "toolExposure": {
+        "recall": "direct",
+        "retain": "direct",
+        "reflect": "direct"
+      }
     }
   }
 }

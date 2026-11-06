@@ -21,35 +21,35 @@
   "memory": true,
   "debugLog": false,
   "model": {
-    "_comment": "Shared last-resort fallback before session model — ollama-cloud free tier.",
-    "provider": "ollama-cloud",
-    "id": "deepseek-v4.1-flash",
+    "_comment": "Shared last-resort fallback before session model — magpie volc-first routing group.",
+    "provider": "magpie",
+    "id": "group/volc-first",
     "thinking": "low",
     "cooldownHours": 1
   },
   "observerModel": {
     "_comment": "Observer (most frequent): reads new conversation, extracts timestamped facts.",
-    "provider": "ollama-cloud",
-    "id": "deepseek-v4.1-flash",
+    "provider": "magpie",
+    "id": "group/volc-first",
     "thinking": "low",
     "cooldownHours": 1
   },
   "reflectorModel": {
     "_comment": "Reflector (low frequency): distills observations into durable reflections.",
-    "provider": "ollama-cloud",
-    "id": "deepseek-v4.1-flash",
+    "provider": "magpie",
+    "id": "group/volc-first",
     "thinking": "low",
     "cooldownHours": 1
   },
   "dropperModel": {
     "_comment": "Dropper (low frequency): prunes low-value observations.",
-    "provider": "ollama-cloud",
-    "id": "deepseek-v4.1-flash",
+    "provider": "magpie",
+    "id": "group/volc-first",
     "thinking": "low",
     "cooldownHours": 1
   },
   "_notes": [
-    "All three memory workers + shared model: ollama-cloud/deepseek-v4.1-flash, thinking low (free tier, 1M ctx).",
+    "All three memory workers + shared model: magpie/group/volc-first, thinking low (1M ctx).",
     "No per-stage fallback lists: a duplicate of the primary model adds nothing (cooldown is keyed by provider/model).",
     "sessionFallback true: session model is the last resort.",
     "No compactAfterTokens pin: the 81000 it held was legacy scaffold residue (silently dropped by the loader), so the built-in 'default' preset curve governs — floor(window x 0.40) = 419,430 tokens on the 1M session model. To pin a fixed threshold, set compactAfterTokens to any value OTHER than 81000."
