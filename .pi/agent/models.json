@@ -9,51 +9,36 @@
       },
       "models": [
         {
-          "contextWindow": 1048576,
+          "contextWindow": 1000000,
           "cost": {
             "cacheRead": 0.003,
             "cacheWrite": 0,
             "input": 0.15,
             "output": 0.6
           },
-          "id": "group/volc-first",
+          "id": "group/forwork",
           "input": [
             "text",
             "image"
           ],
-          "maxTokens": 393216,
-          "name": "volc-first · routing group",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": null,
-            "minimal": null,
-            "off": null,
-            "xhigh": null
-          }
+          "maxTokens": 384000,
+          "name": "工作用 · routing group",
+          "reasoning": false
         },
         {
-          "contextWindow": 1048576,
-          "cost": {
-            "cacheRead": 0.003,
-            "cacheWrite": 0,
-            "input": 0.15,
-            "output": 0.6
-          },
-          "id": "deepseek/deepseek-flash",
+          "contextWindow": 983040,
+          "id": "opencode-go/hy4-flash-free",
           "input": [
             "text",
             "image"
           ],
-          "maxTokens": 393216,
-          "name": "DeepSeek-V4.1-Flash · DeepSeek",
+          "maxTokens": 65536,
+          "name": "Hy4 flash Free · OpenCode Go",
           "reasoning": true,
           "thinkingLevelMap": {
             "high": "high",
-            "low": "low",
-            "max": "max",
+            "low": null,
+            "max": null,
             "medium": null,
             "minimal": null,
             "off": "none",
@@ -63,122 +48,18 @@
         {
           "contextWindow": 922000,
           "cost": {
-            "cacheRead": 0.4,
-            "cacheWrite": 5,
-            "input": 4,
-            "output": 20
-          },
-          "id": "xfastapi/gpt-5.6-sol",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-5.6 Sol · xFastAPI",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": "none",
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 922000,
-          "cost": {
-            "cacheRead": 0.2,
-            "cacheWrite": 2.5,
-            "input": 2,
-            "output": 12
-          },
-          "id": "xfastapi/gpt-5.6-terra",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-5.6 Terra · xFastAPI",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": "none",
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 922000,
-          "cost": {
-            "cacheRead": 1,
-            "cacheWrite": 12.5,
-            "input": 10,
-            "output": 50
-          },
-          "id": "xfastapi/gpt-6-astra",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Astra · xFastAPI",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": null,
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 922000,
-          "cost": {
-            "cacheRead": 0.01,
-            "cacheWrite": 0.125,
-            "input": 0.1,
-            "output": 0.5
-          },
-          "id": "xfastapi/gpt-6-luna",
-          "input": [
-            "text",
-            "image"
-          ],
-          "maxTokens": 128000,
-          "name": "GPT-6 Luna · xFastAPI",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "high": "high",
-            "low": "low",
-            "max": "max",
-            "medium": "medium",
-            "minimal": null,
-            "off": "none",
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "contextWindow": 922000,
-          "cost": {
-            "cacheRead": 0.2,
+            "cacheRead": 0.1,
             "cacheWrite": 2.5,
             "input": 2,
             "output": 10
           },
-          "id": "xfastapi/gpt-6-sol",
+          "id": "apikey-casa/gpt-6.1-sol",
           "input": [
             "text",
             "image"
           ],
           "maxTokens": 128000,
-          "name": "GPT-6 Sol · xFastAPI",
+          "name": "GPT-6.1 Sol · apikey.casa",
           "reasoning": true,
           "thinkingLevelMap": {
             "high": "high",
@@ -186,7 +67,119 @@
             "max": "max",
             "medium": "medium",
             "minimal": null,
-            "off": "none",
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "api": "anthropic-messages",
+          "baseUrl": "http://127.0.0.1:3425",
+          "compat": {
+            "forceAdaptiveThinking": true
+          },
+          "contextWindow": 1000000,
+          "cost": {
+            "cacheRead": 0.2,
+            "cacheWrite": 5,
+            "input": 4,
+            "output": 20
+          },
+          "id": "devin/claude-opus-5-5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 128000,
+          "name": "Claude Opus 5.5 · Devin",
+          "promptCache": {
+            "long": 3600,
+            "short": 300
+          },
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.1,
+            "cacheWrite": 0,
+            "input": 2,
+            "output": 10
+          },
+          "id": "devin/gemini-4-carbon",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 1000000,
+          "name": "Gemini 4 Carbon · Devin",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
+            "xhigh": null
+          }
+        },
+        {
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.2,
+            "cacheWrite": 0,
+            "input": 4,
+            "output": 20
+          },
+          "id": "devin/muse-wonder-1-0",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 131072,
+          "name": "Muse Wonder · Devin",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "medium",
+            "minimal": "minimal",
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "contextWindow": 1048576,
+          "cost": {
+            "cacheRead": 0.075,
+            "cacheWrite": 0,
+            "input": 1.5,
+            "output": 7.5
+          },
+          "id": "devin/gemini-4-hydrogen",
+          "input": [
+            "text",
+            "image"
+          ],
+          "maxTokens": 1000000,
+          "name": "Gemini 4 Hydrogen · Devin",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": null,
+            "medium": "medium",
+            "minimal": null,
+            "off": null,
             "xhigh": "xhigh"
           }
         }

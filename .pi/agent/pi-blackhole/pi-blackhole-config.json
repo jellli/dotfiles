@@ -1,6 +1,7 @@
 {
   "debug": false,
-  "sessionFallback": true,
+  "debugLog": false,
+  "sessionFallback": false,
   "compaction": "auto",
   "compactionEngine": "blackhole",
   "compactionSummaryMode": "default",
@@ -19,39 +20,42 @@
   "observerPreambleMaxTokens": 0,
   "agentMaxTurns": 16,
   "memory": true,
-  "debugLog": false,
+  "subagentMemory": "off",
   "model": {
-    "_comment": "Shared last-resort fallback before session model — magpie volc-first routing group.",
+    "_comment": "Shared fallback model — magpie group/forwork routing group.",
     "provider": "magpie",
-    "id": "group/volc-first",
-    "thinking": "low",
-    "cooldownHours": 1
+    "id": "group/forwork",
+    "thinking": "off",
+    "cooldownHours": 1,
+    "cooldownMinutesTransient": 5
   },
   "observerModel": {
     "_comment": "Observer (most frequent): reads new conversation, extracts timestamped facts.",
     "provider": "magpie",
-    "id": "group/volc-first",
-    "thinking": "low",
-    "cooldownHours": 1
+    "id": "group/forwork",
+    "thinking": "off",
+    "cooldownHours": 1,
+    "cooldownMinutesTransient": 5
   },
   "reflectorModel": {
     "_comment": "Reflector (low frequency): distills observations into durable reflections.",
     "provider": "magpie",
-    "id": "group/volc-first",
-    "thinking": "low",
-    "cooldownHours": 1
+    "id": "group/forwork",
+    "thinking": "off",
+    "cooldownHours": 1,
+    "cooldownMinutesTransient": 5
   },
   "dropperModel": {
     "_comment": "Dropper (low frequency): prunes low-value observations.",
     "provider": "magpie",
-    "id": "group/volc-first",
-    "thinking": "low",
-    "cooldownHours": 1
+    "id": "group/forwork",
+    "thinking": "off",
+    "cooldownHours": 1,
+    "cooldownMinutesTransient": 5
   },
   "_notes": [
-    "All three memory workers + shared model: magpie/group/volc-first, thinking low (1M ctx).",
-    "No per-stage fallback lists: a duplicate of the primary model adds nothing (cooldown is keyed by provider/model).",
-    "sessionFallback true: session model is the last resort.",
-    "No compactAfterTokens pin: the 81000 it held was legacy scaffold residue (silently dropped by the loader), so the built-in 'default' preset curve governs — floor(window x 0.40) = 419,430 tokens on the 1M session model. To pin a fixed threshold, set compactAfterTokens to any value OTHER than 81000."
+    "All three memory workers + shared model: magpie/group/forwork (1M ctx, reasoning: false -> thinking: off).",
+    "sessionFallback false: never fall back to the active session model (protects cost and prompt cache).",
+    "compaction auto + compactionEngine blackhole: default preset curve governs auto-compaction threshold."
   ]
 }

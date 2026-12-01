@@ -74,8 +74,6 @@ const extensions = [
   "vim-mode",
   "brave-search",
   "codegraph",
-  "ollama-cloud",
-  "ollama-web-fetch",
 ];
 
 /** The shared card module: one output per source file, no manifest. */

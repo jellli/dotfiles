@@ -43,7 +43,7 @@ if [ ! -d "$EXT_DIR" ]; then
   exit 1
 fi
 (cd "$EXT_DIR" && npm install --no-audit --no-fund && npm run build)
-for dep in brave-search codegraph ollama-web-fetch; do
+for dep in brave-search codegraph; do
   if [ -f "$EXT_DIR/$dep/package-lock.json" ] && [ ! -d "$EXT_DIR/$dep/node_modules" ]; then
     echo "installing $dep deps"
     (cd "$EXT_DIR/$dep" && npm ci --no-audit --no-fund)
@@ -57,6 +57,16 @@ if [ -d "$SKILLS_TARGET" ]; then
   echo "ok: $SKILLS_LINK -> $SKILLS_TARGET"
 else
   warn "$SKILLS_TARGET missing"
+fi
+
+say "Hindsight memory server (launchd)"
+HS_PLIST="$HOME/dotfiles/.config/launchd/ai.hoon.hindsight.plist"
+if [ ! -f "$HOME/.hindsight/profiles/hermes.env" ]; then
+  warn "~/.hindsight/profiles/hermes.env missing - hindsight has never been set up on this machine"
+elif ! launchctl print gui/$(id -u)/ai.hoon.hindsight >/dev/null 2>&1; then
+  ln -sfn "$HS_PLIST" "$HOME/Library/LaunchAgents/ai.hoon.hindsight.plist"
+  launchctl bootstrap gui/$(id -u) "$HOME/Library/LaunchAgents/ai.hoon.hindsight.plist"
+  echo "ok: hindsight API on :9177 (pi MCP endpoint: /mcp/pi)"
 fi
 
 say "Done"
