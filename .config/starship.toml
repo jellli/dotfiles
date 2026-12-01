@@ -1,0 +1,65 @@
+# Grayscale, minimal two-line prompt.
+"$schema" = "https://starship.rs/config-schema.json"
+
+# NOTE: top-level keys must come *before* any [table], otherwise TOML files
+# them under the last table and starship silently falls back to `format = "$all"`.
+palette = "mono"
+
+# Lead glyph: U+F02A0. Swap the char inside the "" to change it.
+format = "[󰊠 ](fg:cyan)$directory$fill$git_branch$line_break$character"
+
+[palettes.mono]
+black         = "#2e2e2e"
+bright-black  = "#4a4a4a"
+cyan          = "#6b6b6b"
+blue          = "#7d7d7d"
+purple        = "#8f8f8f"
+yellow        = "#a1a1a1"
+green         = "#b3b3b3"
+red           = "#c9c9c9"
+white         = "#dedede"
+bright-cyan   = "#777777"
+bright-blue   = "#898989"
+bright-purple = "#9b9b9b"
+bright-yellow = "#adadad"
+bright-green  = "#bfbfbf"
+bright-red    = "#d5d5d5"
+bright-white  = "#f2f2f2"
+
+[directory]
+style = "bold white"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+style = "fg:purple"
+
+[fill]
+symbol = " "
+style = "fg:cyan"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+# black-metal (bathory), from black-metal.nvim extras/starship/bathory.toml.
+# Switch with `palette = "bathory"`; `mono` stays active for now. `red` mirrors
+# the swapped nvim diag_red (#6e4c4c), `green` is the palette's `property`.
+[palettes.bathory]
+black         = "#3E2018"
+bright-black  = "#505050"
+red           = "#6e4c4c"
+bright-red    = "#6e4c4c"
+green         = "#c1c1c1"
+bright-green  = "#c1c1c1"
+yellow        = "#888888"
+bright-yellow = "#888888"
+blue          = "#aaaaaa"
+bright-blue   = "#aaaaaa"
+purple        = "#999999"
+bright-purple = "#999999"
+cyan          = "#fbcb97"
+bright-cyan   = "#fbcb97"
+white         = "#c1c1c1"
+bright-white  = "#c1c1c1"

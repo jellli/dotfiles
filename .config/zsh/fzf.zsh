@@ -24,15 +24,22 @@ export FZF_DEFAULT_OPTS="--color=bg+:-1,bg:-1,spinner:$color0C,hl:$color0D"\
 }
 
 _gen_fzf_default_opts
+
+source "$HOME/.config/zsh/fzf-project-list.sh" # styled project list renderer
 # Ctrl+O: fzf find dir & cd
 _fzf_cd_widget() {
   local dir
   dir=$(zoxide query -l \
+    | awk -v h="$HOME" 'index($0, h) == 1 { print "~" substr($0, length(h) + 1); next } { print }' \
     | fzf \
-    --preview="ls --color {}" \
-    --layout=reverse \
-    --height=60% \
-    --tmux center,80%,80%) 
+    --tmux center,80%,80% \
+    --border=sharp \
+    --border-label=' 󰉋 Dirs ' \
+    --prompt='❯ ' \
+    --info=hidden \
+    --preview='p={}; case $p in "~"|"~"/*) p="$HOME${p#\~}" ;; esac; tree -L 1 --dirsfirst -C "$p" | head -n 60' \
+    --footer="⏎: cd")
+    case $dir in "~"|"~"/*) dir=$HOME${dir#\~} ;; esac # ~ back to $HOME before -d check
     if [[ -n "$dir" && -d "$dir" ]]; then
       cd "$dir" || return
       zle reset-prompt
@@ -58,19 +65,15 @@ _fzf_nvim_widget() {
 }
 _fzf_rg_widget() (
   local RELOAD='reload:rg --column --color=always --smart-case {q} || :'
-  local result=$(fzf --disabled --ansi --multi \
+  # Placeholders only expand inside fzf's become/execute, so open nvim there.
+  fzf --disabled --ansi --multi \
       --bind "start:$RELOAD" --bind "change:$RELOAD" \
       --bind 'alt-a:select-all,alt-d:deselect-all,ctrl-/:toggle-preview' \
+      --bind 'enter:become([[ $FZF_SELECT_COUNT -eq 0 ]] && nvim {1} +{2} || nvim +cw -q {+f})' \
       --delimiter : \
       --preview 'bat --style=full --color=always --highlight-line {2} {1}' \
       --preview-window '~4,+{2}+4/3,<80(up)' \
       --query "$*")
-  if [[ $FZF_SELECT_COUNT -eq 0 ]]; then
-    nvim {1} +{2}     # No selection. Open the current line in Vim.
-  else
-    nvim +cw -q {+f}  # Build quickfix list for the selected items.
-  fi
-)
 _fzf_npm_task_runner_widget() {
   if [[ -f ./package.json ]]; then
     jq  ".scripts" package.json | jq -r 'to_entries[] | "\(.key)\t\(.value)"' | fzf \
@@ -78,7 +81,7 @@ _fzf_npm_task_runner_widget() {
       --preview "echo {2}" \
       --preview-window down:wrap \
       --with-nth 1 --nth 1 \
-      --bind 'enter:become:(nr {1})' \
+      --bind 'enter:become(nr {1})' \
       --prompt 'nr ' \
       --height '40%'
   else
@@ -88,27 +91,50 @@ _fzf_npm_task_runner_widget() {
   
 }
 _fzf_project_widget() {
-  local dir
-  output=$(zoxide query -l | \
-    awk -F/ '{printf "%3d %-40s %s\n", NR, $NF, $0} BEGIN {printf "%3s %-40s %s\n", "#", "Project", "Path"}' | \
-    fzf \
-    --popup \
-    --border=sharp \
-    --expect=ctrl-t,enter \
-    --header-lines=1 \
-    --footer="C-t: open in tmuxinator"
-  )
-  key=$(head -n 1 <<< "$output")
-  selected=$(tail -1 <<< "$output")
-  if [[ "$key" == "ctrl-t" ]]; then
-    dir=$(echo "$selected" | awk '{print $3}')
-    name=$(echo "$selected" | awk '{print $2}')
-    tmuxinator start frontend workspace="$dir" name="$name" || return
-  elif [[ "$key" == "enter" ]]; then
-    dir=$(echo "$selected" | awk '{print $3}')
-    cd "$dir" 
-    zle reset-prompt
-  fi
+  local dir output key selected name
+  while true; do
+    # gruvbox columns: teal bold header, #d8a657 name, dim path
+    output=$(_fzf_pl_list | fzf \
+      --popup \
+      --border=sharp \
+      --ansi \
+      --delimiter '\t' \
+      --with-nth 1,2 \
+      --header-lines=1 \
+      --info=hidden \
+      --prompt='❯ ' \
+      --border-label=' 󰉋 Projects ' \
+      --preview='p={2}
+case $p in "~"|"~"/*) p="$HOME${p#\~}" ;; esac # {2} arrives as ~/...
+b=$(git -C "$p" branch --show-current 2>/dev/null)
+[ -n "$b" ] && printf "\033[1;38;2;125;174;163m󰘬 %s\033[0m  \033[2m%s changed\033[0m\n\n" "$b" "$(git -C "$p" status --porcelain 2>/dev/null | wc -l | tr -d " ")"
+tree -L 2 --dirsfirst -C "$p" | head -n 120' \
+      --preview-window='right,45%,border-left' \
+      --expect=ctrl-t,enter,ctrl-x \
+      --footer="⏎: cd   C-t: tmuxinator   C-x: remove" \
+    )
+    key=${output%%$'\n'*}
+    selected=${output#*$'\n'}
+    [[ -n $selected ]] || return
+    _fzf_pl_parse "$selected"
+    name=$_fzf_pl_name
+    dir=$_fzf_pl_dir
+    case "$key" in
+      ctrl-x)
+        zoxide remove -- "$dir" >/dev/null 2>&1 || true
+        continue # reopen with refreshed list
+        ;;
+      ctrl-t)
+        tmuxinator start frontend workspace="$dir" name="$name" || return
+        return
+        ;;
+      *)
+        cd "$dir" || return
+        zle reset-prompt
+        return
+        ;;
+    esac
+  done
 }
 
 zle -N _fzf_project_widget
