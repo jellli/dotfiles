@@ -1,17 +1,23 @@
 # --- runtime / per-machine data (not config) ---
 /agent/sessions/
+/agent/install/
+/agent/subagents/
 node_modules/
 /agent/auth.json
+/agent/mcp-auth.json
+/agent/*.before-*
 /agent/brave-search/
 /agent/cache/
 /agent/trust.json
 tsconfig.json
 !agent/extensions/codegraph/tsconfig.json
 
-# Memory DBs (SQLite, high-churn, machine-local)
+# Memory DBs / runtime state (high-churn, machine-local)
 /agent/pi-hermes-memory/
 /agent/projects-memory/
-/agent/pi-blackhole/
+# Keep pi-blackhole config tracked; ignore runtime pending buffers, cooldowns, and backups
+/agent/pi-blackhole/*
+!/agent/pi-blackhole/pi-blackhole-config.json
 
 # FFF search data (LMDB frecency/history, machine-local)
 /agent/fff/

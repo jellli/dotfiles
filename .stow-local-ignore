@@ -1,0 +1,17 @@
+# GNU Stow ignore list (replaces stow's built-in defaults, so keep VCS entries)
+\.git
+\.gitignore
+\.gitmodules
+\.stow-local-ignore
+\.DS_Store
+
+# Repo docs, scripts, and scratch workspaces (not meant to be symlinked into $HOME)
+^/README\.md$
+^/AGENTS\.md$
+^/CONTEXT\.md$
+^/docs$
+^/plans$
+^/scripts$
+^/\.scratch$
+# Managed explicitly by scripts/setup-pi.sh (~/.agents/skills -> dotfiles/.agents/skills)
+^/\.agents$

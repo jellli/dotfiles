@@ -1,5 +1,10 @@
 # --- dotfiles top-level ignores ---
+.DS_Store
 **/tmux/plugins
+**/.nowledge-mem
+# Machine-local skill symlinks pointing outside this repo
+.agents/skills/ego-browser
+.agents/skills/jili-mode
 
 # --- LLM Wiki (pi-llm-wiki) ---
 # Keep knowledge content (wiki/, raw/, templates/, config) in git; ignore
