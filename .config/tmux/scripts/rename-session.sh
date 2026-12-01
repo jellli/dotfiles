@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-session_id=$(echo "$1" | awk '{print $1}')
-session_name=$(echo "$1" | awk '{print $2}')
+session_id=$(echo "$1" | awk -F'\t' '{print $1}')
+session_name=$(echo "$1" | awk -F'\t' '{sub(/ +$/, "", $2); print $2}')
 
 output=$(echo "$1" | \
   fzf \
