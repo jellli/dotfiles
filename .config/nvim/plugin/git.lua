@@ -14,7 +14,7 @@ vim.g.diffs = {
 
 later(function()
 	vim.pack.add({
-		"https://github.com/barrettruth/diffs.nvim",
+		"https://forge.barrettruth.com/barrettruth/diffs.nvim",
 		"https://github.com/esmuellert/codediff.nvim",
 		"https://github.com/tpope/vim-fugitive",
 		"https://github.com/lewis6991/gitsigns.nvim",

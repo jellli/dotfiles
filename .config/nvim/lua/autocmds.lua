@@ -6,9 +6,9 @@ local os = vim.fn.has("wsl") == 1 and "WSL"
 	or "Linux"
 
 local im_cmd = ({
-	macOS = { "macism", "com.apple.keylayout.ABC" },
-	Windows = { "im-select.exe", "1033" },
-	WSL = { "im-select.exe", "1033" },
+	macOS = vim.fn.executable("macism") == 1 and { "macism", "com.apple.keylayout.ABC" } or nil,
+	Windows = vim.fn.executable("im-select.exe") == 1 and { "im-select.exe", "1033" } or nil,
+	WSL = vim.fn.executable("im-select.exe") == 1 and { "im-select.exe", "1033" } or nil,
 	Linux = vim.fn.executable("fcitx5-remote") == 1 and { "fcitx5-remote", "-s", "keyboard-us" } or nil,
 })[os]
 

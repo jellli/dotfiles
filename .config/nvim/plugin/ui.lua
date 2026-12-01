@@ -1,9 +1,15 @@
 local later = require("queue").later
+local now = require("queue").now
+
+now(function()
+	vim.pack.add({
+		"https://github.com/nvim-tree/nvim-web-devicons",
+	})
+end)
 
 later(function()
 	vim.pack.add({
 		"https://github.com/lukas-reineke/indent-blankline.nvim",
-		"https://github.com/nvim-tree/nvim-web-devicons",
 		"https://github.com/nvim-mini/mini.clue",
 		"https://github.com/mrjones2014/smart-splits.nvim",
 	})

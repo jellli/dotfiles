@@ -50,7 +50,7 @@ now(function()
 			silent = true,
 			hidden = true,
 			multiline = 1,
-			rg_opts = "--glob='!.git'" .. fzf.defaults.grep.rg_opts,
+			rg_opts = "--glob='!.git' " .. fzf.defaults.grep.rg_opts,
 			actions = {
 				["ctrl-r"] = { fzf.actions.toggle_ignore },
 				["ctrl-h"] = { fzf.actions.toggle_hidden },

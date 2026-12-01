@@ -146,7 +146,7 @@ keymap("n", "<leader>R", "<cmd>:restart<cr>", "Restart Neovim")
 
 keymap("n", "<leader>lg", function()
 	local current_dir = vim.fs.root(0, ".git") or "."
-	vim.system({ "tmux", "display-popup", "-w 100%", "-h 95%", "-E", "lazygit", "-p", current_dir })
+	vim.system({ vim.fn.expand("~/dotfiles/scripts/rex-float.sh"), "lazygit", "-p", current_dir })
 end, "LazyGit")
 
 local yank_path = function(modifier)
